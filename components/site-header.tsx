@@ -11,7 +11,7 @@ import {
   type FocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { Menu, X, Users, ChevronDown, Check, ArrowRight } from "lucide-react";
+import { Menu, X, Users, ShoppingCart, ChevronDown, Check, ArrowRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { navItemsByLocale, siteConfig, type Locale } from "@/lib/site";
 import { SKU_GROUPS, type SkuGroup } from "@/lib/sku-catalog";
@@ -708,10 +708,10 @@ function SiteHeaderChrome({ pathname }: { pathname: string }) {
               <Link
                 href={orderAppUrl}
                 className="btn-header-outline"
-                title={isEnglish ? "VIP Partner Portal" : "Cổng Đối Tác VIP"}
+                title={isEnglish ? "Online ordering for customers" : "Đặt hàng trực tuyến dành cho khách hàng"}
               >
-                <Users size={14} aria-hidden="true" />
-                <span className="btn-header-outline__label">{isEnglish ? "VIP Portal" : "Cổng Đối Tác VIP"}</span>
+                <ShoppingCart size={14} aria-hidden="true" />
+                <span className="btn-header-outline__label">{isEnglish ? "Online ordering" : "Đặt hàng trực tuyến"}</span>
               </Link>
               <Link
                 href={isEnglish ? "/en/bao-gia" : "/bao-gia"}
@@ -746,8 +746,8 @@ function SiteHeaderChrome({ pathname }: { pathname: string }) {
               className="btn-header-outline"
               onClick={closeMobileMenus}
             >
-              <Users size={16} aria-hidden="true" />
-              {isEnglish ? "VIP Portal" : "Cổng Đối Tác VIP"}
+              <ShoppingCart size={16} aria-hidden="true" />
+              {isEnglish ? "Online ordering" : "Đặt hàng trực tuyến"}
             </Link>
             <Link
               href={isEnglish ? "/en/bao-gia" : "/bao-gia"}

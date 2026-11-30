@@ -139,7 +139,7 @@ export const segmentLandingPages = {
     stepsHeading: "Nhà trường đặt hàng với TPS1 thế nào?",
     steps: [
       "Nhà trường gửi thực đơn tuần hoặc danh mục hàng, số suất ăn mỗi ngày và giờ bếp nhận hàng. Có sẵn file Excel thì gửi luôn file.",
-      "TPS1 xác nhận yêu cầu trong 30 phút làm việc và gửi báo giá trong 24 giờ.",
+      "TPS1 xác nhận yêu cầu trong 2 giờ làm việc và gửi báo giá trong 24 giờ.",
       "Hai bên chốt lịch giao định kỳ. Hàng đến bếp, bếp kiểm tra và ký nhận.",
     ],
     areasHeading: "Khu vực giao hàng cho trường học",
@@ -180,7 +180,7 @@ export const segmentLandingPages = {
       { href: "/ho-so-nang-luc", label: "Xem hồ sơ năng lực TPS1" },
     ],
     ctaTitle: "Gửi thực đơn tuần, nhận báo giá trong 24 giờ",
-    ctaText: "Nhà trường gửi danh mục hoặc thực đơn qua form, Zalo hoặc gọi trực tiếp. TPS1 xác nhận trong 30 phút làm việc.",
+    ctaText: "Nhà trường gửi danh mục hoặc thực đơn qua form, Zalo hoặc gọi trực tiếp. TPS1 xác nhận trong 2 giờ làm việc.",
   },
 
   nhaMay: {
@@ -238,7 +238,7 @@ export const segmentLandingPages = {
     stepsHeading: "Quy trình làm việc với doanh nghiệp",
     steps: [
       "Quý doanh nghiệp gửi danh mục hàng, số suất mỗi ca, địa điểm giao và khung giờ nhận hàng.",
-      "TPS1 xác nhận yêu cầu trong 30 phút làm việc và gửi báo giá trong 24 giờ.",
+      "TPS1 xác nhận yêu cầu trong 2 giờ làm việc và gửi báo giá trong 24 giờ.",
       "Hai bên chốt lịch giao theo ca. Hàng đến bếp, bếp kiểm tra và ký nhận.",
     ],
     customers: {
@@ -291,7 +291,7 @@ export const segmentLandingPages = {
       { href: "/cung-cap-thuc-pham-cho-truong-hoc", label: "Cung cấp thực phẩm cho trường học" },
     ],
     ctaTitle: "Gửi danh mục và số suất mỗi ca, nhận báo giá trong 24 giờ",
-    ctaText: "Quý doanh nghiệp gửi danh mục qua form, Zalo hoặc gọi trực tiếp. TPS1 xác nhận yêu cầu trong 30 phút làm việc.",
+    ctaText: "Quý doanh nghiệp gửi danh mục qua form, Zalo hoặc gọi trực tiếp. TPS1 xác nhận yêu cầu trong 2 giờ làm việc.",
   },
 
   coQuan: {
@@ -328,9 +328,9 @@ export const segmentLandingPages = {
         ],
       },
       {
-        heading: "Đặt hàng định kỳ, theo dõi đơn trên Cổng đối tác",
+        heading: "Đặt hàng định kỳ, theo dõi đơn trực tuyến",
         body:
-          "Đơn vị lấy hàng thường xuyên được cấp tài khoản trên Cổng đối tác của TPS1 để đặt hàng, xem lại đơn và lịch sử mua hàng, không phải gọi điện đọc danh sách mỗi ngày. Lịch giao được thống nhất theo giờ bếp nhận hàng.",
+          "Đơn vị lấy hàng thường xuyên được cấp tài khoản đặt hàng trực tuyến của TPS1 để đặt hàng, xem lại đơn và lịch sử mua hàng, không phải gọi điện đọc danh sách mỗi ngày. Lịch giao được thống nhất theo giờ bếp nhận hàng.",
       },
       {
         heading: "An toàn thực phẩm có chứng nhận",
@@ -343,7 +343,7 @@ export const segmentLandingPages = {
     stepsHeading: "Quy trình làm việc với cơ quan",
     steps: [
       "Quý cơ quan gửi danh mục hàng, số suất ăn mỗi ngày, địa chỉ bếp và giờ nhận hàng.",
-      "TPS1 xác nhận trong 30 phút làm việc, gửi báo giá chi tiết trong 24 giờ.",
+      "TPS1 xác nhận trong 2 giờ làm việc, gửi báo giá chi tiết trong 24 giờ.",
       "Chốt lịch giao định kỳ. Hàng đến bếp, bếp kiểm tra và ký nhận.",
     ],
     areasHeading: "Khu vực giao hàng",
@@ -366,7 +366,7 @@ export const segmentLandingPages = {
       {
         question: "Có đặt hàng trực tuyến được không?",
         answer:
-          "Đơn vị lấy hàng thường xuyên được cấp tài khoản trên Cổng đối tác để đặt hàng và xem lịch sử đơn. Đơn vị mới có thể gửi yêu cầu qua form báo giá, Zalo hoặc gọi hotline.",
+          "Đơn vị lấy hàng thường xuyên được cấp tài khoản đặt hàng trực tuyến để đặt hàng và xem lịch sử đơn. Đơn vị mới có thể gửi yêu cầu qua form báo giá, Zalo hoặc gọi hotline.",
       },
       {
         question: "TPS1 giao hàng ở những khu vực nào?",
@@ -382,6 +382,6 @@ export const segmentLandingPages = {
       { href: "/blog/tai-sao-chon-nha-cung-cap-thuc-pham-dia-phuong", label: "Vì sao nên chọn nhà cung cấp tại địa phương" },
     ],
     ctaTitle: "Gửi danh mục, nhận báo giá chi tiết trong 24 giờ",
-    ctaText: "Quý cơ quan gửi danh mục qua form, Zalo hoặc gọi trực tiếp. TPS1 xác nhận trong 30 phút làm việc.",
+    ctaText: "Quý cơ quan gửi danh mục qua form, Zalo hoặc gọi trực tiếp. TPS1 xác nhận trong 2 giờ làm việc.",
   },
 } satisfies Record<string, SegmentLandingConfig>;

@@ -389,35 +389,25 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
         <div className="container-shell position-relative z-10">
           <div className="b2b-about-hero__content">
             <div className="section-label" style={{ color: "#4ade80" }}>
-              {isEn ? "About us" : "Về chúng tôi"}
+              {isEn ? "About Us" : "Về Chúng Tôi"}
             </div>
             <h1 className="b2b-about-hero__title">
               {isEn ? (
                 <>
-                  Reliable food supply,<br />
-                  <span style={{ color: "#4ade80" }}>peace of mind in every meal</span>
+                  Traceable food ingredients,<br />
+                  <span style={{ color: "#4ade80" }}>delivered to your kitchen&apos;s needs</span>
                 </>
               ) : (
                 <>
-                  Vững nguồn thực phẩm,<br />
-                  <span style={{ color: "#4ade80" }}>trọn vẹn từng bữa ăn</span>
+                  Thực phẩm rõ nguồn gốc,<br />
+                  <span style={{ color: "#4ade80" }}>giao theo nhu cầu của bếp</span>
                 </>
               )}
             </h1>
             <p className="b2b-about-hero__desc">
-              {isEn ? (
-                <>
-                  Officially operating since 2017, Thuc Pham So Mot Co., Ltd. (TPS1) delivers{" "}
-                  <strong className="b2b-hero__sub-hl">a diverse range of traceable food ingredients</strong>{" "}
-                  to restaurants, eateries, corporate canteens, schools, hospitals, and industrial kitchens.
-                </>
-              ) : (
-                <>
-                  Công ty TNHH Thực Phẩm Số Một (TPS1) chính thức hoạt động từ năm 2017, mang{" "}
-                  <strong className="b2b-hero__sub-hl">đa dạng thực phẩm có nguồn gốc rõ ràng</strong>{" "}
-                  đến nhà hàng, quán ăn, bếp công ty, trường học, bệnh viện và bếp ăn công nghiệp.
-                </>
-              )}
+              {isEn
+                ? "Officially operating since 2017, Thuc Pham So Mot Dong Nai Co., Ltd. (TPS1) delivers a diverse range of traceable food ingredients to restaurants, eateries, corporate canteens, schools, hospitals, and industrial kitchens."
+                : "Công ty TNHH Thực Phẩm Số Một Đồng Nai (TPS1) chính thức hoạt động từ năm 2017, mang đa dạng thực phẩm có nguồn gốc rõ ràng đến nhà hàng, quán ăn, bếp công ty, trường học, bệnh viện và bếp ăn công nghiệp."}
             </p>
           </div>
         </div>
@@ -430,7 +420,7 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
             {/* Editorial Story Copy + 3 Clean Value Cards */}
             <ScrollReveal className="tps1-about-story__copy">
               <div className="tps1-about-story__top">
-                <div className="section-label">{isEn ? "The TPS1 story" : "Câu chuyện TPS1"}</div>
+                <div className="section-label">{isEn ? "The TPS1 Story" : "Câu chuyện TPS1"}</div>
                 <h2 className="section-title tps1-about-story__title">
                   {isEn
                     ? "Behind every great meal is a thoughtfully prepared kitchen"
@@ -441,23 +431,19 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
                   {isEn ? (
                     <>
                       <p>
-                        Every chef, whether in a restaurant or a corporate canteen, relies on{" "}
-                        <strong className="tps1-key-hl">fresh ingredients cut to exact specifications and delivered on time</strong>. Even a single delayed delivery can disrupt an entire cooking shift.
+                        Every chef, whether in a restaurant or a corporate canteen, relies on fresh ingredients cut to exact specifications and delivered on time. Even a single delayed delivery can disrupt an entire cooking shift.
                       </p>
                       <p>
-                        TPS1 takes that sourcing burden off your shoulders. Our warehouses, refrigerated truck fleet, and prep stations all work toward one goal:{" "}
-                        <strong className="tps1-key-hl">ingredients arriving at your kitchen on schedule and to specification</strong>, so your culinary team can focus completely on every dish.
+                        TPS1 organizes sourcing, preliminary processing, cold storage, and food delivery tailored to each kitchen&apos;s needs. Our warehouses and refrigerated truck fleet keep goods properly chilled and delivered on time to agreed specifications.
                       </p>
                     </>
                   ) : (
                     <>
                       <p>
-                        Người đứng bếp, dù ở nhà hàng hay bếp ăn công ty, đều cần{" "}
-                        <strong className="tps1-key-hl">nguyên liệu tươi, đúng quy cách và về đến nơi đúng giờ</strong>. Chỉ một chuyến hàng đến trễ cũng đủ khiến cả một ca nấu bị xáo trộn.
+                        Người đứng bếp, dù ở nhà hàng hay bếp ăn công ty, đều cần nguyên liệu tươi, đúng quy cách và về đến nơi đúng giờ. Chỉ một chuyến hàng đến trễ cũng đủ khiến cả một ca nấu bị xáo trộn.
                       </p>
                       <p>
-                        TPS1 nhận về mình phần lo nguồn hàng ấy. Kho bãi, đội xe lạnh và khâu sơ chế đều hướng về một mục tiêu:{" "}
-                        <strong className="tps1-key-hl">hàng đến bếp đúng giờ, đúng quy cách</strong>, để người đứng bếp dành trọn tâm sức cho từng món ăn.
+                        TPS1 tổ chức thu mua, sơ chế, bảo quản và giao thực phẩm theo nhu cầu của từng bếp. Kho bãi và đội xe lạnh giúp hàng được giữ lạnh, giao đúng giờ và đúng quy cách đã thống nhất.
                       </p>
                     </>
                   )}
@@ -500,24 +486,14 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
       <section className="tps1-about-certs">
         <div className="container-shell">
           <ScrollReveal className="tps1-about-certs__header">
-            <div className="section-label">{isEn ? "Certifications & insurance" : "Chứng nhận và bảo hiểm"}</div>
+            <div className="section-label">{isEn ? "Certifications & insurance" : "Chứng nhận & bảo hiểm"}</div>
             <h2 className="section-title">
               {isEn ? "Full certifications, clear accountability" : "Chứng nhận đầy đủ, trách nhiệm rõ ràng"}
             </h2>
             <p className="section-desc tps1-about-certs__desc">
-              {isEn ? (
-                <>
-                  TPS1 holds full{" "}
-                  <strong className="tps1-key-hl">food-safety facility certification (VSATTP), ISO 22000:2018, HACCP</strong>, and a{" "}
-                  <strong className="tps1-key-hl">product liability insurance policy covering up to VND 5 billion</strong>. All legal documents are ready for immediate inspection whenever your enterprise or school conducts supplier due diligence.
-                </>
-              ) : (
-                <>
-                  TPS1 sở hữu giấy chứng nhận{" "}
-                  <strong className="tps1-key-hl">cơ sở đủ điều kiện an toàn thực phẩm, ISO 22000:2018, HACCP</strong> và hợp đồng{" "}
-                  <strong className="tps1-key-hl">bảo hiểm trách nhiệm sản phẩm với tổng hạn mức 5 tỷ đồng</strong>. Toàn bộ hồ sơ sẵn sàng được cung cấp khi quý doanh nghiệp, nhà trường cần thẩm định nhà cung cấp.
-                </>
-              )}
+              {isEn
+                ? "TPS1 holds full food-safety facility certification (VSATTP), ISO 22000:2018, HACCP, and a product liability insurance policy covering up to VND 5 billion. All legal documents are ready for immediate inspection whenever your enterprise or school conducts supplier due diligence."
+                : "TPS1 sở hữu giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm, ISO 22000:2018, HACCP và hợp đồng bảo hiểm trách nhiệm sản phẩm với tổng hạn mức 5 tỷ đồng. Toàn bộ hồ sơ sẵn sàng được cung cấp khi quý doanh nghiệp, nhà trường cần thẩm định nhà cung cấp."}
             </p>
           </ScrollReveal>
 

@@ -209,14 +209,7 @@ const texts = {
       </>
     ),
     slogan: "Gửi trọn an tâm trong từng bữa ăn",
-    sub: (
-      <>
-        TPS1 cung cấp <strong className="b2b-hero__sub-hl">hơn 5.000 mặt hàng thực phẩm</strong> cho bếp ăn công nghiệp, trường học, bệnh viện và nhà hàng tại Đồng Nai, Bình Dương, TP.HCM và Bà Rịa – Vũng Tàu. Rau củ, thịt cá tươi sống, hàng đông lạnh, đồ khô, gia vị đều đặt được từ{" "}
-        <strong className="b2b-hero__sub-hl">một đầu mối</strong>, có{" "}
-        <strong className="b2b-hero__sub-hl">chứng từ nguồn gốc đầy đủ</strong> và{" "}
-        <strong className="b2b-hero__sub-hl">giao tận bếp đúng lịch</strong>.
-      </>
-    ),
+    sub: "TPS1 cung cấp hơn 5.000 mặt hàng thực phẩm cho bếp ăn công nghiệp, trường học, bệnh viện và nhà hàng tại Đồng Nai, Bình Dương, TP.HCM và Bà Rịa – Vũng Tàu. Rau củ, thịt cá tươi sống, hàng đông lạnh, đồ khô, gia vị đều đặt được từ một đầu mối, có chứng từ nguồn gốc đầy đủ và giao tận bếp đúng lịch.",
     formRibbon: "XÁC NHẬN TRONG 2 GIỜ LÀM VIỆC",
     formSuccessTitle: "Đã nhận yêu cầu!",
     formSuccessDesc: (name: string) => (
@@ -276,14 +269,7 @@ const texts = {
       </>
     ),
     slogan: "Delivering peace of mind in every meal",
-    sub: (
-      <>
-        TPS1 supplies <strong className="b2b-hero__sub-hl">over 5,000 food products</strong> to industrial canteens, schools, hospitals, and restaurants across Dong Nai, Binh Duong, Ho Chi Minh City, and Ba Ria – Vung Tau. Fresh produce, meat, seafood, frozen goods, dry goods, and seasonings can all be ordered from{" "}
-        <strong className="b2b-hero__sub-hl">a single supplier</strong>, with{" "}
-        <strong className="b2b-hero__sub-hl">complete origin documentation</strong> and{" "}
-        <strong className="b2b-hero__sub-hl">on-schedule kitchen delivery</strong>.
-      </>
-    ),
+    sub: "TPS1 supplies over 5,000 food products to industrial canteens, schools, hospitals, and restaurants across Dong Nai, Binh Duong, Ho Chi Minh City, and Ba Ria – Vung Tau. Fresh produce, meat, seafood, frozen goods, dry goods, and seasonings can all be ordered from a single supplier, with complete origin documentation and on-schedule kitchen delivery.",
     formRibbon: "CONFIRMED WITHIN 2 WORKING HOURS",
     formSuccessTitle: "Request Received!",
     formSuccessDesc: (name: string) => (

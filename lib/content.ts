@@ -53,7 +53,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Rau củ quả tươi từ Đà Lạt, miền Tây và Bảo Lộc cho nhà hàng, quán ăn, bếp ăn, trường học tại Đồng Nai, TP.HCM. Phân loại theo kích cỡ, giao đúng giờ bếp cần.",
     title: "Rau củ quả",
     description:
-      "Rau củ từ Đà Lạt, miền Tây và Bảo Lộc được chọn lựa mỗi ngày, giữ trọn độ tươi trên suốt chặng đường về bếp, để đĩa rau trên bàn nhà hàng hay khay cơm trong bếp trường học đều xanh mướt như vừa hái.",
+      "TPS1 cung cấp rau củ từ Đà Lạt, miền Tây và Bảo Lộc, lựa chọn theo ngày và giao theo lịch của bếp. Hàng được phân loại theo kích cỡ, độ chín để phù hợp với nhu cầu chế biến.",
     highlights: ["Nguồn rau từ Đà Lạt, miền Tây, Bảo Lộc", "Phân loại theo kích cỡ và độ chín", "Giao đúng giờ bếp cần"],
     sections: [
       {
@@ -81,7 +81,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Thịt heo đùi, vai, ba rọi, nạc dăm, sườn chia phần theo quy cách cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Giữ lạnh suốt đường giao, hóa đơn VAT.",
     title: "Thịt heo",
     description:
-      "Từ bát canh sườn của quán cơm đến khay thịt kho của bếp công ty, thịt heo có mặt trong hầu hết thực đơn. TPS1 chia phần đúng quy cách và giữ lạnh suốt đường giao, để miếng thịt về bếp vẫn tươi hồng, săn chắc.",
+      "TPS1 cung cấp thịt heo cho nhà hàng, quán ăn và bếp ăn tập thể. Thịt được chia phần theo quy cách đặt hàng, kiểm tra khi nhập kho và giữ lạnh trong quá trình giao.",
     highlights: ["Cắt đúng quy cách của bếp", "Kiểm tra kỹ khi nhập kho", "Giữ lạnh suốt đường giao"],
     sections: [
       {
@@ -91,7 +91,7 @@ export const categories: ContentItem[] = [
         items: ["Thịt đùi, vai, ba rọi, nạc dăm, sườn, xương", "Cắt khối, cắt lát hoặc xay theo yêu cầu", "Đóng gói theo ca hoặc theo bữa"],
       },
       {
-        heading: "Chất lượng được giữ trọn từ kho đến bếp",
+        heading: "Kiểm tra và giữ lạnh từ kho đến bếp",
         body:
           "Mỗi lô thịt nhập kho đều được kiểm tra màu sắc, mùi và độ đàn hồi, sau đó bảo quản ở nhiệt độ tiêu chuẩn và vận chuyển bằng xe lạnh đến tận bếp. Toàn bộ quy trình vận hành theo hệ thống ISO 22000 và HACCP mà TPS1 đã được chứng nhận.",
         items: ["Kiểm tra màu sắc, mùi, độ đàn hồi khi nhận hàng", "Duy trì chuỗi lạnh suốt hành trình giao", "Hóa đơn VAT đầy đủ"],
@@ -109,7 +109,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Thịt bò tươi và đông lạnh, chọn phần theo món xào, kho, hầm, nướng cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Giữ lạnh suốt đường giao.",
     title: "Thịt bò",
     description:
-      "Một đĩa bò xào mềm ngọt hay nồi bò kho đậm vị đều bắt đầu từ phần thịt được chọn đúng. TPS1 tư vấn phần thịt hợp với từng món và giữ lạnh suốt đường giao, để bữa ăn trọn vị mà chi phí vẫn trong tầm kiểm soát.",
+      "TPS1 cung cấp thịt bò tươi và đông lạnh, tư vấn phần thịt phù hợp với món xào, kho, hầm hoặc nướng. Hàng được giữ lạnh trong quá trình vận chuyển đến bếp.",
     highlights: ["Bò tươi và bò đông lạnh", "Chọn phần thịt theo từng món", "Giữ lạnh suốt đường giao"],
     sections: [
       {
@@ -138,7 +138,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Gà, vịt nguyên con hoặc chia phần đùi, cánh, ức theo quy cách cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Bảo quản lạnh, giao theo lịch.",
     title: "Gia cầm",
     description:
-      "Từ con gà luộc vàng da đến đĩa đùi gà chiên giòn, món ngon nào cũng cần nguyên liệu tươi và đều cỡ. TPS1 giao gà, vịt nguyên con hoặc chia sẵn theo phần, giữ lạnh liên tục từ kho đến bếp.",
+      "TPS1 cung cấp gà, vịt nguyên con hoặc chia sẵn thành đùi, cánh, ức theo yêu cầu của bếp. Hàng được bảo quản lạnh từ kho đến khi giao.",
     highlights: ["Nguyên con hoặc chia sẵn theo phần", "Quy cách theo từng món", "Giữ lạnh từ kho đến bếp"],
     sections: [
       {
@@ -166,11 +166,11 @@ export const categories: ContentItem[] = [
     metaDescription: "Cá, tôm, mực tươi và đông lạnh theo quy cách cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Hàng về kho mỗi ngày, giao theo lịch chế biến của bếp.",
     title: "Hải sản",
     description:
-      "Hải sản ngon nhất khi còn giữ được vị ngọt của biển. TPS1 nhập hàng về kho mỗi ngày, phân loại theo quy cách và giữ lạnh nghiêm ngặt, để con tôm, lát cá đến bếp nhà hàng hay bếp ăn công ty vẫn tươi như lúc vừa về kho.",
+      "TPS1 nhập cá, tôm, mực và các loại hải sản về kho mỗi ngày. Hàng tươi và đông lạnh được phân loại theo quy cách đặt hàng, bảo quản và giao theo lịch chế biến của bếp.",
     highlights: ["Hải sản về kho mỗi ngày", "Đủ hàng tươi và đông lạnh", "Phân loại theo quy cách bếp"],
     sections: [
       {
-        heading: "Hải sản về đều đặn theo nhịp đặt hàng của bếp",
+        heading: "Giao hải sản theo lịch đặt hàng của bếp",
         body:
           "TPS1 phân loại hải sản theo nhóm hàng và quy cách, giao đúng tần suất mà bếp đã thống nhất. Nhờ vậy, những đơn hàng lặp lại mỗi tuần có nguồn cung ổn định, hạn chế tối đa việc thực đơn bị gián đoạn.",
         items: ["Cá tươi và cá phi lê", "Tôm, mực và hải sản khác", "Hàng đông lạnh theo quy cách"],
@@ -194,7 +194,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Thịt bò, gà, cá và hải sản đông lạnh cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Kho lạnh riêng, giao theo kế hoạch để bếp chủ động nguyên liệu.",
     title: "Hàng đông lạnh",
     description:
-      "Hàng đông lạnh giúp gian bếp luôn chủ động, kể cả những ngày chợ khan hàng. TPS1 bảo quản thịt bò, gà, cá và hải sản đông lạnh trong kho lạnh riêng và giao theo kế hoạch sử dụng của từng bếp.",
+      "TPS1 cung cấp thịt bò, gà, cá và hải sản đông lạnh, bảo quản trong kho lạnh riêng. Khách hàng có thể đặt theo kế hoạch sử dụng để chủ động lượng nguyên liệu dự trữ.",
     highlights: ["Bảo quản trong kho lạnh riêng", "Thịt bò, gà, cá và hải sản", "Giao theo kế hoạch sử dụng"],
     sections: [
       {
@@ -222,7 +222,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Gia vị Việt, Hoa, Hàn, Âu, gia vị chay mặn và dầu ăn cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Giá sỉ theo sản lượng, hóa đơn VAT đầy đủ.",
     title: "Gia vị",
     description:
-      "Gia vị là linh hồn giữ cho món quen luôn đúng vị quen. TPS1 cung cấp gia vị Việt, Hoa, Hàn, Âu, gia vị chay mặn và dầu ăn, để mỗi gian bếp giữ hương vị đồng đều qua từng ca nấu.",
+      "TPS1 cung cấp gia vị Việt, Hoa, Hàn, Âu, gia vị chay và dầu ăn cho nhà hàng, bếp ăn. Khách hàng có thể chọn nhóm gia vị phù hợp với thực đơn và cách chế biến.",
     highlights: ["Gia vị Việt, Hoa, Hàn, Âu", "Gia vị chay mặn đầy đủ", "Dầu ăn cho mọi nhu cầu bếp"],
     sections: [
       {
@@ -250,7 +250,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Gạo, mì, bún, miến, đậu, nấm khô, đồ hộp cho nhà hàng, quán ăn, bếp ăn tại Đồng Nai, TP.HCM. Đặt chung đơn với hàng tươi, giao cùng tuyến định kỳ.",
     title: "Đồ khô",
     description:
-      "Hạt gạo, sợi bún, gói miến là nền móng lặng lẽ của mỗi bữa ăn. TPS1 cung cấp đủ gạo, mì, bún khô, đậu, nấm, đồ hộp và đồ uống, đặt chung đơn với hàng tươi để gian bếp chỉ cần một đầu mối.",
+      "Gạo, mì, bún khô, đậu, nấm, đồ hộp và đồ uống có thể đặt chung với thực phẩm tươi tại TPS1. Các nhóm hàng được giao cùng tuyến định kỳ để khách hàng thuận tiện nhận hàng.",
     highlights: ["Nhóm hàng có nhiều mã nhất", "Đặt chung đơn với hàng tươi", "Giao cùng tuyến định kỳ"],
     sections: [
       {
@@ -278,7 +278,7 @@ export const categories: ContentItem[] = [
     metaDescription: "Đậu hũ, chả chay và thực phẩm chay cho nhà hàng, quán chay, bếp ăn, trường học tại Đồng Nai, TP.HCM; phù hợp thực đơn ngày rằm, mùng một và suất ăn chay.",
     title: "Thực phẩm chay",
     description:
-      "Một bữa chay thanh đạm vẫn cần nguyên liệu tươi và đủ vị. TPS1 cung cấp đậu hũ, chả chay và thực phẩm chay cho thực đơn ngày rằm, mùng một, nhà hàng chay hay bếp cần phục vụ nhiều khẩu vị.",
+      "TPS1 cung cấp đậu hũ, chả chay và gia vị chay cho nhà hàng, bếp ăn. Khách hàng có thể lựa chọn nguyên liệu cho thực đơn hằng ngày hoặc các ngày rằm, mùng một.",
     highlights: ["Đậu hũ và chả chay", "Gia vị chay đầy đủ", "Phù hợp thực đơn rằm, mùng một"],
     sections: [
       {
@@ -301,34 +301,6 @@ export const categories: ContentItem[] = [
       { href: "/danh-muc/gia-vi", label: "Xem thêm: Gia vị", description: "Gia vị chay đi kèm để hoàn thiện thực đơn." },
     ],
   },
-  {
-    slug: "thiet-bi-bep",
-    metaDescription: "Dao bếp inox, nồi chảo công nghiệp, thớt kháng khuẩn, khay GN và dụng cụ sơ chế bếp ăn tại Đồng Nai, TP.HCM. Đặt chung đơn nguyên liệu, đầy đủ hóa đơn VAT.",
-    title: "Dụng cụ bếp",
-    description:
-      "Dao bếp inox 304, thớt kháng khuẩn, nồi chảo công nghiệp và vật tư tiêu hao cho bếp ăn tập thể, nhà hàng, trường học; đặt chung một đơn cùng nguyên liệu thực phẩm.",
-    highlights: ["Inox 304 chuẩn bếp công nghiệp", "Đặt chung đơn với thực phẩm tươi", "Đầy đủ hóa đơn VAT theo đơn"],
-    sections: [
-      {
-        heading: "Đồng bộ dụng cụ sơ chế và nấu nướng",
-        body:
-          "Từ dao thái lọc, thớt màu phân khu chống nhiễm chéo đến nồi nước dùng dung tích lớn, khay GN và chảo bếp Á, TPS1 cung cấp vật tư bền bỉ phù hợp cường độ vận hành bếp công nghiệp.",
-        items: ["Dao bếp, thớt kháng khuẩn HDPE & gỗ nghiến", "Nồi nấu, chảo thép carbon, khay inox GN", "Vá, muôi, kẹp gắp, rổ lưới và cân điện tử"],
-      },
-      {
-        heading: "Gộp đơn vật tư cùng tuyến giao thực phẩm",
-        body:
-          "Bếp không cần tách nhiều đầu mối mua sắm lẻ. Vật tư tiêu hao và dụng cụ bếp được giao cùng chuyến xe định kỳ với nguyên liệu, giúp bộ phận thu mua kiểm soát chứng từ gọn nhẹ.",
-        items: ["Một đầu mối đặt hàng và đối chiếu", "Giao tận bếp theo ca làm việc", "Xuất hóa đơn VAT đầy đủ"],
-      },
-    ],
-    faqs: sharedFaqs,
-    relatedLinks: [
-      { href: "/danh-muc/gia-vi", label: "Xem thêm: Gia vị", description: "Gia vị và vật tư bếp đặt chung tuyến giao định kỳ." },
-      { href: "/danh-muc/do-kho", label: "Xem thêm: Đồ khô", description: "Gạo, đậu và hàng khô cho kho bếp công nghiệp." },
-      { href: "/san-pham", label: "Xem toàn bộ danh mục", description: "Tìm kiếm và lọc nhanh hơn 3.000 mã sản phẩm TPS1." },
-    ],
-  },
 ];
 
 export const industries: ContentItem[] = [
@@ -337,11 +309,11 @@ export const industries: ContentItem[] = [
     metaDescription: "Thực phẩm tươi, đều cỡ, đúng quy cách cho bếp nhà hàng, khách sạn tại Đồng Nai, TP.HCM; giao theo giờ mở bếp, linh hoạt thanh toán, hóa đơn VAT.",
     title: "Nhà hàng, khách sạn",
     description:
-      "Mỗi món ăn ngon bắt đầu từ nguyên liệu chuẩn. TPS1 chọn hàng tươi, đều cỡ, đúng quy cách và giao theo giờ mở bếp, để bếp trưởng yên tâm giữ trọn hương vị cho từng đĩa ăn.",
+      "TPS1 cung cấp nguyên liệu tươi, đồng đều về kích cỡ và đúng quy cách chế biến để bếp nhà hàng, khách sạn chuẩn bị món ăn theo thực đơn.",
     targets: ["Nhà hàng", "Khách sạn", "Nhà hàng tiệc cưới", "Resort"],
     sections: [
       {
-        heading: "Nguyên liệu chuẩn món, đều tay từ ngày này sang ngày khác",
+        heading: "Nguyên liệu đồng đều về kích cỡ và quy cách",
         body:
           "Thực khách quay lại vì món quen giữ được vị quen. Điều đó chỉ có được khi nguyên liệu về bếp đồng đều mỗi ngày: cùng quy cách cắt, cùng độ tươi, cùng kích cỡ. TPS1 phân loại hàng trước khi giao, để bếp không phải mất thêm thời gian chọn lại.",
         items: [
@@ -392,7 +364,7 @@ export const industries: ContentItem[] = [
     metaDescription: "Hàng tươi mỗi sáng cho quán cơm, quán phở, bún và chuỗi F&B tại Đồng Nai, TP.HCM: giao đúng giờ quán cần, linh hoạt thanh toán, hóa đơn VAT.",
     title: "Quán ăn, chuỗi F&B",
     description:
-      "Quán ăn cần hàng tươi mỗi sáng, lượng vừa đủ cho ngày bán. TPS1 giao đúng giờ quán cần, để chủ quán dành trọn tâm sức cho nồi nước dùng và những vị khách quen.",
+      "TPS1 giao nguyên liệu tươi theo số lượng và giờ nhận hàng của quán, giúp chủ quán chuẩn bị đủ hàng cho ngày bán.",
     targets: ["Quán cơm", "Quán phở, bún, hủ tiếu", "Quán lẩu, nướng", "Chuỗi cửa hàng ăn uống"],
     sections: [
       {
@@ -446,7 +418,7 @@ export const industries: ContentItem[] = [
     metaDescription: "TPS1 cung cấp thực phẩm theo định mức suất ăn và lịch giao cố định cho bếp ăn tập thể tại Đồng Nai; đạt ISO 22000, HACCP, có hóa đơn VAT đầy đủ.",
     title: "Bếp ăn công ty, nhà máy",
     description:
-      "Bếp công ty nấu theo ca, theo định mức và không được phép trễ giờ. TPS1 lập lịch giao theo từng ca bếp, để bữa cơm của người lao động luôn nóng và đủ đầy.",
+      "TPS1 cung cấp nguyên liệu theo định mức và sắp xếp lịch giao phù hợp với giờ chuẩn bị từng ca nấu của bếp công ty, nhà máy.",
     targets: ["Khu công nghiệp", "Nhà máy", "Văn phòng", "Doanh nghiệp"],
     sections: [
       {
@@ -521,7 +493,7 @@ export const industries: ContentItem[] = [
     metaDescription: "Thực phẩm cho bếp bán trú các cấp học: nguồn gốc rõ ràng, hồ sơ an toàn thực phẩm đầy đủ, giao theo lịch của nhà trường và có hóa đơn VAT.",
     title: "Trường học",
     description:
-      "Bữa ăn bán trú cần sự cẩn trọng gấp đôi. TPS1 cung cấp hàng rõ nguồn gốc, đủ hồ sơ an toàn thực phẩm và giao đúng giờ, để nhà trường an tâm trao từng phần cơm đến các em.",
+      "TPS1 cung cấp thực phẩm rõ nguồn gốc, kèm hồ sơ an toàn thực phẩm và lịch giao phù hợp với giờ chuẩn bị bữa ăn bán trú.",
     targets: ["Trường mầm non", "Trường tiểu học", "Trường nội trú", "Căng tin đại học"],
     sections: [
       {
@@ -562,7 +534,7 @@ export const industries: ContentItem[] = [
     metaDescription: "Thực phẩm cho bếp ăn bệnh viện: đa dạng nhóm hàng, kiểm soát an toàn theo ISO 22000 và HACCP, hỗ trợ xây dựng thực đơn dinh dưỡng cho người bệnh.",
     title: "Bệnh viện",
     description:
-      "Bếp bệnh viện phục vụ nhiều chế độ ăn khác nhau. TPS1 giữ nhịp giao ổn định và kiểm soát an toàn theo ISO 22000, HACCP, để mỗi khay cơm đến tay người bệnh đều được chuẩn bị chu đáo.",
+      "TPS1 cung cấp nguyên liệu cho các chế độ ăn tại bệnh viện, giao theo lịch ổn định và kiểm soát an toàn thực phẩm theo ISO 22000, HACCP.",
     targets: ["Bếp ăn người bệnh", "Căng tin bệnh viện", "Bếp ăn nhân viên y tế", "Viện dưỡng lão"],
     sections: [
       {
@@ -711,7 +683,7 @@ export const services: ContentItem[] = [
     metaDescription: "Giao thực phẩm theo lịch ngày, tuần hoặc theo ca với quy cách cố định, giúp nhà hàng, quán ăn và bếp ăn hạn chế thiếu hàng, hư hao và thất thoát.",
     title: "Cung cấp theo lịch định kỳ",
     description:
-      "Khi chuyến hàng đến đều đặn như nhịp bếp mỗi ngày, người đứng bếp không còn phải lo thiếu hàng. TPS1 giao theo lịch ngày, tuần hoặc theo ca với quy cách cố định.",
+      "TPS1 giao thực phẩm theo lịch ngày, tuần hoặc theo ca với quy cách đã thống nhất. Dịch vụ phù hợp với các bếp có nhu cầu đặt hàng định kỳ.",
     sections: [
       {
         heading: "Dành cho gian bếp đặt hàng lặp lại",

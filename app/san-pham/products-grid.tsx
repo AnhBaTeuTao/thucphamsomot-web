@@ -34,7 +34,7 @@ const TEXT = {
   vi: {
     unit: "Đơn vị: ",
     priceTag: "Liên hệ báo giá",
-    addToCart: "Thêm vào báo giá",
+    addToCart: "Nhận báo giá",
     added: "Đã thêm",
     clearFilters: "Xóa bộ lọc",
     sendQuoteList: "Gửi danh sách báo giá",
