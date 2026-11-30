@@ -9,9 +9,9 @@ import {
 } from "lucide-react";
 
 export const metadata = makeMetadata({
-  title: "Liên hệ tư vấn",
+  title: "Liên hệ tư vấn | Thực Phẩm Số Một (TPS1)",
   description:
-    "Hotline 089 890 2222, email contact@thucphamsomot.vn. Gửi danh sách hàng cần mua, TPS1 xác nhận trong 2 giờ làm việc và gửi báo giá sỉ trong vòng 24 giờ.",
+    "Hotline 089 890 2222, email contact@thucphamsomot.vn. Kết nối trực tiếp với đội ngũ Thực Phẩm Số Một (TPS1) để nhận tư vấn giải pháp cung ứng thực phẩm và hợp tác cùng gian bếp của bạn.",
   path: "/lien-he",
 });
 
@@ -25,40 +25,41 @@ const contacts = [
 ];
 
 const commitments = [
-  { Icon: Clock, title: "Xác nhận trong 2 giờ làm việc", desc: "Đội ngũ tiếp nhận và tư vấn nhu cầu; báo giá chi tiết trong 24 giờ." },
+  { Icon: Clock, title: "Phản hồi trong 30 phút", desc: "Đội ngũ kinh doanh tiếp nhận thông tin và liên hệ lại trong vòng 30 phút để giải đáp mọi thắc mắc." },
   { Icon: Truck, title: "Giao hàng đúng lịch", desc: "Xe lạnh chuyên dụng hoạt động 24/7, giao hàng đúng nhịp theo lịch đã thống nhất với bếp." },
-  { Icon: ShieldCheck, title: "Bảo hiểm 5 tỷ VNĐ", desc: "Mỗi lô hàng đều được bảo vệ bởi hợp đồng bảo hiểm trách nhiệm sản phẩm VietinBank." },
+  { Icon: ShieldCheck, title: "Bảo hiểm 5 tỷ đồng", desc: "Mỗi lô hàng đều được bảo vệ bởi hợp đồng bảo hiểm trách nhiệm sản phẩm VietinBank." },
   { Icon: BadgeCheck, title: "ISO 22000 & HACCP", desc: "Nguồn gốc minh bạch, kiểm dịch mỗi ngày, đạt tiêu chuẩn quốc tế về an toàn thực phẩm." },
 ];
 
 const processSteps = [
   { num: "01", label: "Gửi thông tin", desc: "Điền form hoặc gọi hotline" },
-  { num: "02", label: "Tiếp nhận và tư vấn", desc: "Trong 2 giờ làm việc" },
-  { num: "03", label: "Lên phương án", desc: "Báo giá trong 24 giờ theo nhu cầu" },
-  { num: "04", label: "Hợp tác và giao hàng", desc: "Theo phương án đã thống nhất" },
+  { num: "02", label: "Tiếp nhận & tư vấn", desc: "Phản hồi trong 30 phút" },
+  { num: "03", label: "Lên phương án", desc: "Báo giá và lịch giao mẫu" },
+  { num: "04", label: "Hợp tác & giao hàng", desc: "Ký kết và giao hàng định kỳ" },
 ];
 
 export default function ContactPage() {
   return (
-    <main className="page-shell contact-page">
+    <main className="page-shell">
       {/* ── HERO BANNER ─────────────────────────────── */}
       <section style={{ background: "linear-gradient(135deg, #0a1a10 0%, #123127 100%)", padding: "56px 0 48px" }}>
         <div className="container-shell">
           <div className="eyebrow" style={{ background: "rgba(255,255,255,0.12)", borderColor: "rgba(255,255,255,0.2)", color: "#fff", marginBottom: "18px" }}>
             Liên hệ
           </div>
-          <h1 style={{ margin: "0 0 14px", color: "#fff", fontSize: "clamp(36px, 5vw, 60px)", fontWeight: 900, lineHeight: 1.08, maxWidth: "18ch" }}>
+          <h1 style={{ margin: "0 0 14px", color: "#fff", fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 900, lineHeight: 1.32, maxWidth: "18ch" }}>
             Liên hệ <span style={{ color: "#4ade80" }}>tư vấn</span>
           </h1>
-          <p style={{ margin: 0, color: "rgba(255,255,255,0.72)", fontSize: "1.05rem", lineHeight: 1.8, maxWidth: "60ch" }}>
-            Trao đổi với TPS1 về nhu cầu cung ứng, câu hỏi hoặc cơ hội hợp tác. Đội ngũ sẽ xác nhận thông tin trong 2 giờ làm việc.
+          <p style={{ margin: 0, color: "rgba(255,255,255,0.86)", fontSize: "1.08rem", lineHeight: 1.75, maxWidth: "60ch" }}>
+            Kết nối trực tiếp với đội ngũ Thực Phẩm Số Một để được{" "}
+            <strong className="b2b-hero__sub-hl">tư vấn giải pháp cung ứng thực phẩm, trao đổi hợp tác</strong> và nhận hỗ trợ nhanh chóng nhất.
           </p>
         </div>
       </section>
 
       {/* ── MAIN GRID ───────────────────────────────── */}
       <section className="container-shell section-pad">
-        <div className="contact-page__main-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.15fr)", gap: "24px", alignItems: "start" }}>
+        <div className="contact-main-grid">
 
           {/* ── LEFT COLUMN ──────────────────────────── */}
           <div style={{ display: "grid", gap: "16px" }}>
@@ -131,7 +132,7 @@ export default function ContactPage() {
                 {processSteps.map(({ num, label, desc }) => (
                   <div key={num} style={{ padding: "14px 16px", borderRadius: "16px", background: "rgba(15,111,75,0.05)", border: "1px solid rgba(15,111,75,0.1)" }}>
                     <div style={{ fontSize: "1.4rem", fontWeight: 900, color: "var(--accent)", lineHeight: 1, marginBottom: "6px" }}>{num}</div>
-                    <h3 style={{ margin: "0 0 3px", fontWeight: 800, color: "#123127", fontSize: "0.9rem", lineHeight: 1.35 }}>{label}</h3>
+                    <div style={{ fontWeight: 800, color: "#123127", fontSize: "0.9rem", marginBottom: "3px" }}>{label}</div>
                     <div style={{ color: "var(--muted-foreground)", fontSize: "0.8rem", lineHeight: 1.5 }}>{desc}</div>
                   </div>
                 ))}
@@ -146,7 +147,7 @@ export default function ContactPage() {
         <div className="container-shell">
           <div style={{ textAlign: "center", marginBottom: "40px" }}>
             <div className="section-label" style={{ justifyContent: "center", marginBottom: "12px" }}>Cam kết dịch vụ</div>
-            <h2 style={{ margin: 0, color: "#123127", fontSize: "clamp(26px, 3.5vw, 38px)", fontWeight: 900, lineHeight: 1.2 }}>
+            <h2 className="section-title" style={{ margin: 0 }}>
               Lý do hơn 109 doanh nghiệp tin tưởng TPS1
             </h2>
           </div>
@@ -169,14 +170,14 @@ export default function ContactPage() {
       {/* ── BẢN ĐỒ + CTA ───────────────────────────── */}
       <section style={{ padding: "0 0 64px" }}>
         <div className="container-shell">
-          <div className="contact-page__bottom-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "20px", alignItems: "stretch" }}>
+          <div className="contact-bottom-grid">
             {/* CTA */}
             <div style={{ borderRadius: "24px", background: "linear-gradient(135deg, #0f6f4b 0%, #123127 100%)", padding: "40px 36px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px" }}>
               <div>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "6px 14px", borderRadius: "999px", background: "rgba(255,255,255,0.12)", color: "#4ade80", fontSize: "0.75rem", fontWeight: 900, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "20px" }}>
                   📞 Tư vấn trực tiếp
                 </div>
-                <h2 style={{ margin: "0 0 14px", color: "#fff", fontSize: "clamp(22px, 2.8vw, 32px)", fontWeight: 900, lineHeight: 1.25 }}>
+                <h2 className="section-title-light" style={{ margin: "0 0 14px" }}>
                   Cần tư vấn nhanh? Gọi ngay hotline!
                 </h2>
                 <p style={{ margin: 0, color: "rgba(255,255,255,0.72)", lineHeight: 1.75 }}>

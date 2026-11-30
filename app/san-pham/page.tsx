@@ -336,7 +336,7 @@ export default async function SanPhamPage({ searchParams }: PageProps) {
                 Cần danh mục và quy cách riêng cho bếp?
               </h2>
               <p className="sp-cta-desc">
-                Gửi nhu cầu, sản lượng và khu vực giao. Đội ngũ TPS1 sẽ chuẩn bị bảng giá phù hợp trong thời gian sớm nhất.
+                Gửi danh sách thực phẩm sỉ, sản lượng dự kiến và khu vực giao để nhận báo giá trong 24 giờ.
               </p>
             </div>
             <div className="sp-cta-actions">

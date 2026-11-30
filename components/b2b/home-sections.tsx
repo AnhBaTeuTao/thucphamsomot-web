@@ -36,7 +36,7 @@ const industryHighlights = [
     href: "/nganh-hang/bep-an-tap-the",
     image: "/images/industries/bep-an-tap-the-vn.png",
     icon: Factory,
-    label: "Bếp ăn công nghiệp, nhà máy",
+    label: "Bếp công ty, nhà máy",
     description:
       "Cung cấp nguyên liệu theo định mức và lịch nấu từng ca của bếp công ty, nhà máy.",
   },

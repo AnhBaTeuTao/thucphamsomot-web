@@ -3143,8 +3143,8 @@ body {
 }
 
 .section-label::before {
-  content: none;
-  display: none;
+  content: "";
+  display: block;
   width: 20px;
   height: 2px;
   background: var(--accent);
@@ -19937,20 +19937,20 @@ body {
 /* 22.2 Nhấn ý quan trọng trong đoạn văn dài (không áp dụng cho bài viết Blog)
    Dùng font-weight: 700 (khớp đúng file woff2 700) và padding: 0 để không bao giờ thụt lề hay mất nét dấu */
 .tps1-key-hl {
-  font-weight: inherit;
-  color: inherit;
+  font-weight: 700;
+  color: #0b5d3e;
   background: transparent;
   padding: 0;
   border-radius: 0;
-  text-decoration: none;
-  text-decoration-color: transparent;
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 111, 75, 0.32);
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
 
 .b2b-hero__sub-hl {
-  font-weight: inherit;
-  color: inherit;
+  font-weight: 700;
+  color: #86efac;
 }
 
 /* Đảm bảo tuyệt đối không áp dụng hiệu ứng highlight cho nội dung bài Blog */
@@ -19962,10 +19962,52 @@ body {
   font-weight: inherit;
 }
 
+/* 22.3 Chuẩn hóa font-weight: 700 (Bold) & line-height >= 1.34 cho toàn bộ tiêu đề Tiếng Việt & Tiếng Anh:
+   Ở Be Vietnam Pro weight 800/900 (hoặc 850 bị làm tròn lên 900), dấu mũ trên chữ "ế, ề, ố, ấ" bị cắt nhánh trái
+   nhìn như mất dấu và dấu hỏi trên chữ "ủ, ử, ẩ" bị đặc ruột. Weight 700 giữ mọi nét dấu tách bạch, sắc nét 100%. */
+h1,
+h2,
+h3,
+h4,
+.section-title,
+.section-title-light,
+.b2b-hero__title,
+.b2b-pillars-head__title,
+.b2b-catalog-header__title,
+.b2b-about-hero__title,
+.b2b-process-hero__title,
+.ind-hero__title,
+.sp-hero-title,
+.sp-guide-title,
+.sp-process-title,
+.sp-cta-title,
+.tps1-panorama-head__title,
+.tps1-about-cta__title,
+.nh-section-head__title,
+.b2b-timeline__title,
+.b2b-policy-title,
+.blog-header__title,
+.blog-featured-card__title,
+.blog-recent-card__title,
+.blog-grid-card__title,
+.blog-related-card__title,
+.ind-bento-card__title,
+.ind-faq-card__q,
+.tps1-faq-row__q,
+.tps1-editorial-featured__body h3,
+.tps1-editorial-row__content h3,
+.tps1-wave-station__text h3,
+.tps1-pearl-panel__title-row h3 {
+  font-weight: 700 !important;
+  line-height: 1.34 !important;
+  letter-spacing: -0.01em;
+}
+
 /* 22.4 Ảnh 4 (/gioi-thieu): Tiêu đề "Phía sau mỗi bữa ăn ngon..." gọn 2 dòng trên máy tính,
    không bao giờ bị cắt thành 3 dòng chật hẹp hay dính dấu "ộ" vào dấu "ẩ" */
 .tps1-about-story__title {
   font-size: clamp(1.52rem, 1.15rem + 0.95vw, 1.98rem) !important;
+  font-weight: 700 !important;
   line-height: 1.38 !important;
   letter-spacing: -0.012em !important;
   max-width: 26ch !important;
@@ -19999,6 +20041,7 @@ body {
   font-size: clamp(1.04rem, 0.92rem + 0.22vw, 1.16rem) !important;
   line-height: 1.38 !important;
   color: #0f241c !important;
+  font-weight: 700 !important;
 }
 
 .tps1-cert-showcase__desc {
@@ -20012,6 +20055,7 @@ body {
    Tăng kích thước tiêu đề & nội dung, dùng đúng font-weight: 700 để chữ "bếp", "của", "xuất" sắc nét 100% */
 .tps1-pillars-unified .b2b-pillars-head__title {
   font-size: clamp(2rem, 1.55rem + 1.35vw, 2.85rem) !important;
+  font-weight: 700 !important;
   line-height: 1.34 !important;
   color: #0d231a !important;
 }
@@ -20030,6 +20074,7 @@ body {
 
 .tps1-pillars-unified .b2b-pillar-card__title {
   font-size: clamp(1.24rem, 1.04rem + 0.42vw, 1.44rem) !important;
+  font-weight: 700 !important;
   line-height: 1.38 !important;
   color: #0d231a !important;
   letter-spacing: -0.01em !important;
@@ -20055,6 +20100,7 @@ body {
 
 .nh-spotlight__rail-kicker {
   font-size: clamp(0.84rem, 0.76rem + 0.16vw, 0.94rem) !important;
+  font-weight: 700 !important;
   color: #0b5d3e !important;
   letter-spacing: 0.05em !important;
 }
@@ -20074,6 +20120,7 @@ body {
 
 .nh-spotlight__tab-body strong {
   font-size: clamp(0.98rem, 0.88rem + 0.22vw, 1.08rem) !important;
+  font-weight: 700 !important;
   line-height: 1.36 !important;
   white-space: normal !important;
   overflow: visible !important;
@@ -20097,10 +20144,12 @@ body {
 .nh-spotlight__stage-badge,
 .nh-spotlight__stage-time {
   font-size: clamp(0.88rem, 0.8rem + 0.18vw, 0.98rem) !important;
+  font-weight: 700 !important;
 }
 
 .nh-spotlight__stage-title {
   font-size: clamp(1.42rem, 1.16rem + 0.58vw, 1.85rem) !important;
+  font-weight: 700 !important;
   line-height: 1.34 !important;
   color: #0d231a !important;
   margin-bottom: 8px !important;
@@ -20119,6 +20168,7 @@ body {
 
 .nh-spotlight__glass-head {
   font-size: clamp(0.84rem, 0.76rem + 0.14vw, 0.93rem) !important;
+  font-weight: 700 !important;
   line-height: 1.3 !important;
   letter-spacing: -0.01em !important;
   gap: 8px !important;
@@ -20142,6 +20192,7 @@ body {
 
 .nh-spotlight__link {
   font-size: clamp(0.96rem, 0.88rem + 0.2vw, 1.06rem) !important;
+  font-weight: 700 !important;
   min-height: 46px !important;
   padding: 11px 22px !important;
 }
@@ -20150,10 +20201,12 @@ body {
 .nh-bento-card__badge,
 .nh-bento-card__time-pill {
   font-size: clamp(0.86rem, 0.78rem + 0.18vw, 0.96rem) !important;
+  font-weight: 700 !important;
 }
 
 .nh-bento-card__title {
   font-size: clamp(1.34rem, 1.1rem + 0.5vw, 1.68rem) !important;
+  font-weight: 700 !important;
   line-height: 1.34 !important;
   color: #0d231a !important;
 }
@@ -20176,6 +20229,7 @@ body {
 
 .nh-bento-card__cta {
   font-size: clamp(0.96rem, 0.88rem + 0.2vw, 1.06rem) !important;
+  font-weight: 700 !important;
 }
 
 /* 22.8 Toàn bộ các phần văn bản khác (Trang chủ, Danh mục, Quy trình, Liên hệ) */
@@ -20183,6 +20237,7 @@ body {
   font-size: clamp(1.22rem, 1.02rem + 0.38vw, 1.4rem) !important;
   line-height: 1.36 !important;
   color: #0d231a !important;
+  font-weight: 700 !important;
 }
 
 .b2b-catalog-card__desc {
@@ -20205,6 +20260,7 @@ body {
   font-size: clamp(1.12rem, 1rem + 0.26vw, 1.24rem) !important;
   line-height: 1.38 !important;
   color: #0d231a !important;
+  font-weight: 700 !important;
 }
 
 @media (max-width: 768px) {
@@ -20225,6 +20281,7 @@ body {
 
 @media (min-width: 769px) {
   .b2b-hero__sub,
+  .b2b-about-hero__desc,
   .ind-hero__desc,
   .tps1-about-story__narrative p,
   .tps1-editorial-featured__body p,
@@ -20263,6 +20320,7 @@ body {
 .tps1-about-certs__desc,
 .b2b-cta-band__desc,
 .tps1-about-cta__desc,
+.b2b-process-hero__desc,
 .tps1-pillars-unified .b2b-pillars-head__desc,
 .tps1-sectors-head .section-desc,
 .tps1-areas-luxury__desc,
@@ -20277,6 +20335,7 @@ body {
 
 @media (max-width: 768px) {
   .b2b-hero__sub,
+  .b2b-about-hero__desc,
   .ind-hero__desc,
   .tps1-about-story__narrative p,
   .tps1-editorial-featured__body p,
@@ -20306,6 +20365,7 @@ body {
   .tps1-cine-card__bottom h3 {
     display: block !important;
     font-size: clamp(1.16rem, 1.02rem + 0.28vw, 1.3rem) !important;
+    font-weight: 700 !important;
     line-height: 1.34 !important;
     min-height: 1.34em !important;
     margin: 0 0 8px !important;
@@ -20340,6 +20400,7 @@ body {
   .b2b-category-card--featured .b2b-category-card__top h3,
   .b2b-category-card--compact .b2b-category-card__top h3 {
     display: block !important;
+    font-weight: 700 !important;
     min-height: 1.34em !important;
   }
 
@@ -20361,6 +20422,7 @@ body {
   /* 23.4 3 Trạm Sóng Quy trình trên Trang chủ (.tps1-wave-station) */
   .tps1-wave-station__text h3 {
     display: block !important;
+    font-weight: 700 !important;
     min-height: 1.36em;
   }
 
@@ -20410,6 +20472,7 @@ body {
   /* 23.7 Trang Danh mục Hàng hóa (/san-pham & /en/products) */
   .sp-bento-card__title {
     display: block !important;
+    font-weight: 700 !important;
     min-height: 1.34em !important;
   }
 
@@ -20420,6 +20483,7 @@ body {
 
   .sp-process-step__title {
     display: block !important;
+    font-weight: 700 !important;
     min-height: calc(1.36em * 2) !important;
   }
 
@@ -20444,12 +20508,14 @@ body {
 
   .contact-commitments-grid .card h3 {
     display: block !important;
+    font-weight: 700 !important;
     min-height: 1.34em !important;
   }
 
   /* 23.10 Trang Blog (/blog & /en/news) */
   .blog-grid-card__title {
     display: block !important;
+    font-weight: 700 !important;
     min-height: calc(1.34em * 2) !important;
   }
 }
