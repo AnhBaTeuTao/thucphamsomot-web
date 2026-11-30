@@ -1532,7 +1532,21 @@ h1, h2, h3, h4,
     <!-- ===================================================================
          PHỤ LỤC: BẢNG TỔNG HỢP TOÀN BỘ FILE CODE THAY ĐỔI
          =================================================================== -->
-    <section class="module-section" id="diff-summary">
+    <section class="module-section" id="diff-19">
+<h2>Đồng Bộ Kiểu Chữ, Cỡ Chữ, Độ Đậm &amp; Văn Bản Với Server Thật (thucphamsomot.vn) &mdash; Commit 5f3878c</h2>
+<p><strong>Nguyên nhân Hero &quot;Về chúng tôi&quot; bị mỏng:</strong> <code>app/globals.css</code> Section 22.3 ép <code>font-weight: 700 !important; line-height: 1.34 !important</code> lên mọi h1&ndash;h4/.section-title/.b2b-about-hero__title, trong khi server dùng 900 / line-height 1.15 / letter-spacing -0.02em.</p>
+<ul>
+<li><code>app/globals.css</code>: xóa khối 22.3 và toàn bộ <code>font-weight: 700 !important</code> trong các khối 22.4&ndash;22.x; <code>.section-label::before</code> = <code>content:none; display:none</code> (server không có vạch ngang trước nhãn); <code>.tps1-key-hl</code> và <code>.b2b-hero__sub-hl</code> về <code>inherit</code>; bỏ <code>.b2b-about-hero__desc</code>/<code>.b2b-process-hero__desc</code> khỏi quy tắc justify (giữ căn giữa như server).</li>
+<li>Gỡ mọi thẻ <code>&lt;strong className=&quot;tps1-key-hl|b2b-hero__sub-hl&quot;&gt;</code> trong <code>components/b2b/about-page-client.tsx</code>, <code>hero-section.tsx</code>, <code>trust-pillars.tsx</code>; hero About: &quot;Thực phẩm rõ nguồn gốc,&quot; + <span style="color:#16a34a">giao theo nhu cầu của bếp</span> (#4ade80).</li>
+<li>Lấy nguyên văn từ server: <code>lib/content.ts</code>, <code>lib/site.ts</code>, <code>lib/local-landing-content.ts</code>, <code>lib/segment-landing-content.ts</code>, <code>app/quy-trinh/page.tsx</code>, <code>app/lien-he/page.tsx</code>, <code>app/nganh-hang/page.tsx</code>, <code>app/nganh-hang/[slug]/page.tsx</code>, <code>app/blog/page.tsx</code>, <code>app/blog/[slug]/page.tsx</code>.</li>
+<li><code>components/site-header.tsx</code>: nút CTA &quot;Đặt hàng trực tuyến&quot; (EN &quot;Online ordering&quot;) + icon <code>ShoppingCart</code>.</li>
+<li><code>components/site-footer.tsx</code>: mô tả mới, danh sách &quot;Cung cấp thực phẩm cho&quot; (6 mục) và thêm cột &quot;Khu vực phục vụ&quot; (Đồng Nai, Biên Hòa, Bình Dương, TP.HCM, Bà Rịa &ndash; Vũng Tàu, Các khu công nghiệp).</li>
+<li><code>components/lead-form.tsx</code>: văn bản VI &quot;xác nhận trong 2 giờ làm việc&quot;, placeholder &quot;Anh/chị cần tư vấn, trao đổi hoặc hợp tác về nội dung gì?&quot;. <code>app/san-pham</code>: nút &quot;Nhận báo giá&quot;, CTA cuối trang theo server.</li>
+</ul>
+<p><strong>Cách kiểm tra:</strong> so sánh h1&ndash;h3 của localhost:3000 và thucphamsomot.vn các trang /gioi-thieu, /quy-trinh, /lien-he, /nganh-hang (đã khớp 100%). Chênh lệch còn lại chỉ là dữ liệu động (danh sách sản phẩm API, số bài blog trên server).</p>
+<p>Repo: <a href="https://github.com/AnhBaTeuTao/thucphamsomot-web">github.com/AnhBaTeuTao/thucphamsomot-web</a></p>
+</section>
+<section class="module-section" id="diff-summary">
       <div class="module-head">
         <div class="module-head__left">
           <span class="module-num">BẢNG TỔNG HỢP</span>
