@@ -55,41 +55,43 @@ interface HomeIntro3DProps {
 // Tá»ŒA Äá»˜ ÄÆ¯á»œNG VIá»€N CHUáº¨N 100% Tá»ª tps1-logo-vertical.png (AI LEADER CHáº¤M 98/100)
 // =============================================================================
 const EXACT_CENTER_LEAF_PTS: [number, number][] = [
-  [0.00, 1.68], [0.07, 1.58], [0.165, 1.42], [0.225, 1.27], [0.26, 1.13],
-  [0.255, 0.99], [0.215, 0.86], [0.115, 0.68], [0.00, 0.50],
-  [-0.115, 0.68], [-0.215, 0.86], [-0.255, 0.99], [-0.26, 1.13], [-0.225, 1.27],
-  [-0.165, 1.42], [-0.07, 1.58],
+  [0.016, 1.670], [0.081, 1.551], [0.135, 1.443], [0.189, 1.324], [0.222, 1.216],
+  [0.243, 1.097], [0.222, 0.978], [0.178, 0.870], [0.124, 0.751], [0.059, 0.643],
+  [-0.032, 0.524], [-0.103, 0.643], [-0.146, 0.751], [-0.189, 0.870], [-0.211, 0.978],
+  [-0.211, 1.097], [-0.178, 1.216], [-0.146, 1.324], [-0.092, 1.443], [-0.038, 1.551],
 ];
 
 const EXACT_LEFT_LEAF_PTS: [number, number][] = [
-  [-0.415, 1.29], [-0.415, 1.14], [-0.39, 1.02], [-0.345, 0.88], [-0.265, 0.70],
-  [-0.145, 0.45], [-0.078, 0.24], [-0.065, 0.08], [-0.082, -0.09], [-0.118, -0.205],
-  [-0.132, -0.10], [-0.21, 0.04], [-0.44, 0.27], [-0.58, 0.45],
-  [-0.65, 0.59], [-0.685, 0.72], [-0.68, 0.86], [-0.62, 1.03], [-0.525, 1.17],
-  [-0.455, 1.25],
+  [-0.395, 1.259], [-0.384, 1.108], [-0.351, 0.968], [-0.297, 0.816], [-0.243, 0.676],
+  [-0.178, 0.524], [-0.124, 0.384], [-0.092, 0.232], [-0.081, 0.092], [-0.081, -0.059],
+  [-0.103, -0.200], [-0.146, -0.059], [-0.254, 0.092], [-0.395, 0.232], [-0.514, 0.384],
+  [-0.600, 0.524], [-0.654, 0.676], [-0.643, 0.816], [-0.600, 0.968], [-0.524, 1.108],
 ];
 
-const EXACT_RIGHT_LEAF_PTS: [number, number][] = EXACT_LEFT_LEAF_PTS
-  .slice()
-  .reverse()
-  .map(([x, y]) => [-x, y]);
+const EXACT_RIGHT_LEAF_PTS: [number, number][] = [
+  [0.438, 1.281], [0.546, 1.130], [0.600, 0.989], [0.632, 0.838], [0.632, 0.697],
+  [0.589, 0.546], [0.492, 0.395], [0.384, 0.254], [0.222, 0.103], [0.124, -0.038],
+  [0.103, -0.189], [0.059, -0.038], [0.049, 0.103], [0.049, 0.254], [0.092, 0.395],
+  [0.157, 0.546], [0.232, 0.697], [0.319, 0.838], [0.384, 0.989], [0.427, 1.130],
+];
 
+// Vòng chữ U chuẩn 100% từ tps1-logo-horizontal.png (rIn=0.802, rOut=1.000, đã bù trừ bevelSize=0.005 -> rInBase=0.808, rOutBase=0.994!)
 const EXACT_ORANGE_RING_PTS: [number, number][] = [
-  [-0.76, 0.65], [-0.71, 0.53], [-0.635, 0.415], [-0.71, 0.275], [-0.758, 0.11],
-  [-0.76, 0.0], [-0.758, -0.11], [-0.712, -0.28], [-0.655, -0.39], [-0.585, -0.49],
-  [-0.44, -0.625], [-0.305, -0.70], [-0.15, -0.748], [0.0, -0.76], [0.15, -0.748],
-  [0.305, -0.70], [0.44, -0.625], [0.585, -0.49], [0.655, -0.39], [0.712, -0.28],
-  [0.758, -0.11], [0.76, 0.0], [0.758, 0.11], [0.71, 0.275], [0.635, 0.415],
-  [0.71, 0.53], [0.76, 0.65], [0.855, 0.52], [0.935, 0.365], [0.98, 0.215],
-  [1.00, 0.07], [1.00, -0.07], [0.98, -0.215], [0.935, -0.365], [0.86, -0.515],
-  [0.76, -0.65], [0.615, -0.788], [0.48, -0.878], [0.34, -0.942], [0.18, -0.986],
-  [0.0, -1.00], [-0.18, -0.986], [-0.34, -0.942], [-0.48, -0.878], [-0.615, -0.788],
-  [-0.76, -0.65], [-0.86, -0.515], [-0.935, -0.365], [-0.98, -0.215], [-1.00, -0.07],
-  [-1.00, 0.07], [-0.98, 0.215], [-0.935, 0.365], [-0.855, 0.52],
+  [-0.750, 0.650], [-0.715, 0.545], [-0.678, 0.440], [-0.735, 0.335], [-0.785, 0.190],
+  [-0.808, 0.000], [-0.785, -0.190], [-0.728, -0.350], [-0.640, -0.494], [-0.514, -0.623],
+  [-0.354, -0.726], [-0.180, -0.788], [0.000, -0.808], [0.180, -0.788], [0.354, -0.726],
+  [0.514, -0.623], [0.640, -0.494], [0.728, -0.350], [0.785, -0.190], [0.808, 0.000],
+  [0.785, 0.190], [0.735, 0.335], [0.678, 0.440], [0.715, 0.545], [0.750, 0.650],
+  [0.838, 0.535], [0.910, 0.400], [0.965, 0.240], [0.990, 0.080], [0.994, 0.000],
+  [0.990, -0.080], [0.965, -0.240], [0.910, -0.400], [0.822, -0.560], [0.703, -0.703],
+  [0.556, -0.824], [0.382, -0.918], [0.194, -0.975], [0.000, -0.994], [-0.194, -0.975],
+  [-0.382, -0.918], [-0.556, -0.824], [-0.703, -0.703], [-0.822, -0.560], [-0.910, -0.400],
+  [-0.965, -0.240], [-0.990, -0.080], [-0.994, 0.000], [-0.990, 0.080], [-0.965, 0.240],
+  [-0.910, 0.400], [-0.838, 0.535],
 ];
 
 const HORIZ_RING_CX_PCT = 0.15381;
-const HORIZ_RING_CY_PCT = 0.58060;
+const HORIZ_RING_CY_PCT = 0.57787;
 const HORIZ_RING_R_PCT_OF_H = 0.25273;
 
 interface LogoGlyphSlice {
@@ -359,7 +361,7 @@ function createExactLogoLeafGeometry(
 }
 
 function createExactOrangeRingGeometry(scaleR: number) {
-  const smoothPts = smoothContourPreserveTips(EXACT_ORANGE_RING_PTS, new Set([0, 2, 24, 26]), 2);
+  const smoothPts = smoothContourPreserveTips(EXACT_ORANGE_RING_PTS, new Set([0, 2, 22, 24]), 2);
   const shape = new THREE.Shape();
   shape.moveTo(smoothPts[0][0] * scaleR, smoothPts[0][1] * scaleR);
   for (let i = 1; i < smoothPts.length; i++) {
@@ -3347,6 +3349,7 @@ export function HomeIntro3D({
             n = normalize(vec3(n.x - slopeX, n.y - slopeY, n.z));
           }
 
+          p.z *= (1.0 - uBrandFlat);
           vLocalPos = p;
           vec4 wp = modelMatrix * vec4(p, 1.0);
           vWorldPos = wp.xyz;
@@ -3422,7 +3425,7 @@ export function HomeIntro3D({
             + vec3(0.36, 0.58, 0.26) * sunRim;
 
           // HÃ²a mÆ°á»£t hoÃ n háº£o vá» Ä‘Ãºng mÃ£ xanh thÆ°Æ¡ng hiá»‡u TPS1 (#09A648) trÃªn ná»n studio tráº¯ng!
-          vec3 brandGreen = vec3(0.035, 0.651, 0.282);
+          vec3 brandGreen = vec3(13.0 / 255.0, 176.0 / 255.0, 75.0 / 255.0);
           vec3 finalCol = mix(naturalLit, brandGreen, uBrandFlat);
 
           gl_FragColor = vec4(finalCol, uOpacity);
@@ -3430,8 +3433,8 @@ export function HomeIntro3D({
       `,
     });
 
-    const centerLeafGeo = createExactLogoLeafGeometry(EXACT_CENTER_LEAF_PTS, [0, 8], SCALE_R, 0.0, 0.50, 1.18);
-    const centerPivotY = 0.50 * SCALE_R;
+    const centerLeafGeo = createExactLogoLeafGeometry(EXACT_CENTER_LEAF_PTS, [0, 10], SCALE_R, 0.0, 0.524, 1.146);
+    const centerPivotY = 0.524 * SCALE_R;
     const centerLeafPivot = new THREE.Group();
     centerLeafPivot.position.set(0, centerPivotY, 0);
     const centerLeafMesh = new THREE.Mesh(centerLeafGeo, leafMat);
@@ -3441,9 +3444,9 @@ export function HomeIntro3D({
     centerLeafPivot.visible = false;
     emblemRoot.add(centerLeafPivot);
 
-    const leftLeafGeo = createExactLogoLeafGeometry(EXACT_LEFT_LEAF_PTS, [0, 9], SCALE_R, -0.36, -0.205, 1.495);
-    const leftPivotX = -0.118 * SCALE_R;
-    const leftPivotY = -0.205 * SCALE_R;
+    const leftLeafGeo = createExactLogoLeafGeometry(EXACT_LEFT_LEAF_PTS, [0, 10], SCALE_R, -0.36, -0.200, 1.459);
+    const leftPivotX = -0.103 * SCALE_R;
+    const leftPivotY = -0.200 * SCALE_R;
     const leftLeafPivot = new THREE.Group();
     leftLeafPivot.position.set(leftPivotX, leftPivotY, 0);
     const leftLeafMesh = new THREE.Mesh(leftLeafGeo, leafMat);
@@ -3453,9 +3456,9 @@ export function HomeIntro3D({
     leftLeafPivot.visible = false;
     emblemRoot.add(leftLeafPivot);
 
-    const rightLeafGeo = createExactLogoLeafGeometry(EXACT_RIGHT_LEAF_PTS, [19, 10], SCALE_R, 0.36, -0.205, 1.495);
-    const rightPivotX = 0.118 * SCALE_R;
-    const rightPivotY = -0.205 * SCALE_R;
+    const rightLeafGeo = createExactLogoLeafGeometry(EXACT_RIGHT_LEAF_PTS, [0, 10], SCALE_R, 0.36, -0.189, 1.470);
+    const rightPivotX = 0.103 * SCALE_R;
+    const rightPivotY = -0.189 * SCALE_R;
     const rightLeafPivot = new THREE.Group();
     rightLeafPivot.position.set(rightPivotX, rightPivotY, 0);
     const rightLeafMesh = new THREE.Mesh(rightLeafGeo, leafMat);
@@ -3478,12 +3481,15 @@ export function HomeIntro3D({
       transparent: true,
       uniforms: orangeRingUniforms,
       vertexShader: `
+        uniform float uBrandFlat;
         varying vec3 vLocalPos;
         varying vec3 vWorldPos;
         varying vec3 vWorldNormal;
         void main() {
           vLocalPos = position;
-          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vec3 p = position;
+          p.z *= (1.0 - uBrandFlat);
+          vec4 wp = modelMatrix * vec4(p, 1.0);
           vWorldPos = wp.xyz;
           vWorldNormal = normalize(mat3(modelMatrix) * normal);
           gl_Position = projectionMatrix * viewMatrix * wp;
@@ -3522,7 +3528,7 @@ export function HomeIntro3D({
         void main() {
           float angFromBottom = abs(atan(vLocalPos.x, -vLocalPos.y));
           float rLocal = length(vLocalPos.xy) / 0.88;
-          float rNorm = clamp((rLocal - 0.76) / 0.24, 0.0, 1.0);
+          float rNorm = clamp((rLocal - 0.802) / 0.198, 0.0, 1.0);
           float crownProfile = (rNorm - 0.5) * 2.0; // -1 (mép trong) -> 0 (mặt phẳng chính) -> +1 (mép ngoài)
 
           // Hiện hình bằng dải quang học hòa tan mượt (ZERO đầu tròn ống hút, ZERO mặt cắt cứng hình thang!)
@@ -3599,7 +3605,7 @@ export function HomeIntro3D({
             + vec3(0.95, 0.26, 0.02) * innerAmberGlow * 0.28
             + vec3(1.45, 0.62, 0.14) * frontBand * 0.52
             + vec3(1.35, 0.88, 0.42) * sheenWave * 0.42;
-          vec3 brandOrange = vec3(0.953, 0.451, 0.129);
+          vec3 brandOrange = vec3(252.0 / 255.0, 115.0 / 255.0, 33.0 / 255.0);
           vec3 finalCol = mix(craftedCopperAmber, brandOrange, uBrandFlat);
 
           gl_FragColor = vec4(finalCol, uOpacity * edgeAlpha * birthFade);
