@@ -14926,12 +14926,73 @@ html.tps1-intro-docking .partner-ribbon__track {
 
 .tps1-wave-process__flow {
   stroke-dasharray: 220 900;
-  animation: tps1-wave-dash 4.4s linear infinite;
+  animation: tps1-wave-dash 5.8s linear infinite;
 }
 
 @keyframes tps1-wave-dash {
   from { stroke-dashoffset: 1120; }
   to { stroke-dashoffset: 0; }
+}
+
+.tps1-wave-trucks {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.tps1-wave-truck-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 52px;
+  transform-origin: 46px 41px;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.tps1-truck-svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(15, 58, 39, 0.18));
+}
+
+.tps1-truck-svg--golden {
+  filter:
+    drop-shadow(0 4px 10px rgba(217, 119, 6, 0.36))
+    drop-shadow(0 0 12px rgba(251, 191, 36, 0.42));
+}
+
+.tps1-truck-wheel {
+  animation: tps1-truck-spin 0.46s linear infinite;
+}
+
+@keyframes tps1-truck-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tps1-truck-shimmer {
+  animation: tps1-truck-shimmer-move 1.6s ease-in-out infinite;
+}
+
+@keyframes tps1-truck-shimmer-move {
+  0% { transform: translateX(-22px) skewX(-22deg); }
+  100% { transform: translateX(62px) skewX(-22deg); }
+}
+
+.tps1-truck-sparkles {
+  animation: tps1-truck-sparkle-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tps1-truck-sparkle-pulse {
+  from { opacity: 0.55; transform: translateX(0px); }
+  to { opacity: 1; transform: translateX(-3px); }
 }
 
 .tps1-wave-process__grid {
@@ -16047,7 +16108,8 @@ html.tps1-intro-docking .partner-ribbon__track {
 }
 
 @media (max-width: 900px) {
-  .tps1-wave-process__svg {
+  .tps1-wave-process__svg,
+  .tps1-wave-trucks {
     display: none;
   }
 

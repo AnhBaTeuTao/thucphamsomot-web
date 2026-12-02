@@ -4,8 +4,8 @@ import { ScrollReveal } from "@/components/b2b/scroll-reveal";
 
 const texts = {
   vi: {
-    ariaLabel: "Nhãn hàng và đối tác thương mại tin dùng",
-    label: "Nhãn hàng & đối tác thương mại tin dùng",
+    ariaLabel: "NHÃN HÀNG & ĐỐI TÁC THƯƠNG MẠI TIN DÙNG",
+    label: "NHÃN HÀNG & ĐỐI TÁC THƯƠNG MẠI TIN DÙNG",
     markers: [
       "5.000+ mã hàng chính ngạch",
       "100% rõ nguồn gốc xuất xứ",

@@ -15,6 +15,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/b2b/scroll-reveal";
+import { ProcessDeliveryTruck } from "@/components/b2b/process-delivery-truck";
 
 const industryHighlights = [
   {
@@ -583,21 +584,9 @@ export function ProcessCertificationsSection({ locale = "vi" }: { locale?: "vi" 
               strokeWidth="3.2"
               strokeLinecap="round"
             />
-            <circle r="15" fill="url(#tps1-orb-glow)">
-              <animateMotion
-                dur="4.4s"
-                repeatCount="indefinite"
-                path="M 85 75 C 230 16, 350 134, 500 75 C 650 16, 770 134, 915 75"
-              />
-            </circle>
-            <circle r="5.5" fill="#ffffff" stroke="#ff7918" strokeWidth="2">
-              <animateMotion
-                dur="4.4s"
-                repeatCount="indefinite"
-                path="M 85 75 C 230 16, 350 134, 500 75 C 650 16, 770 134, 915 75"
-              />
-            </circle>
           </svg>
+
+          <ProcessDeliveryTruck />
 
           <div className="tps1-wave-process__grid">
             {steps.map((step, idx) => (
