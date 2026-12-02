@@ -211,10 +211,7 @@ const texts = {
     slogan: "Gửi trọn an tâm trong từng bữa ăn",
     sub: (
       <>
-        TPS1 cung cấp <strong className="b2b-hero__sub-hl">hơn 5.000 mặt hàng thực phẩm</strong> cho bếp ăn công nghiệp, trường học, bệnh viện và nhà hàng tại Đồng Nai, Bình Dương, TP.HCM và Bà Rịa – Vũng Tàu. Rau củ, thịt cá tươi sống, hàng đông lạnh, đồ khô, gia vị đều đặt được từ{" "}
-        <strong className="b2b-hero__sub-hl">một đầu mối</strong>, có{" "}
-        <strong className="b2b-hero__sub-hl">chứng từ nguồn gốc đầy đủ</strong> và{" "}
-        <strong className="b2b-hero__sub-hl">giao tận bếp đúng lịch</strong>.
+        TPS1 cung cấp hơn 5.000 mặt hàng thực phẩm cho bếp ăn công nghiệp, trường học, bệnh viện và nhà hàng tại Đồng Nai, Bình Dương, TP.HCM và Bà Rịa – Vũng Tàu. Rau củ, thịt cá tươi sống, hàng đông lạnh, đồ khô, gia vị đều đặt được từ một đầu mối, có chứng từ nguồn gốc đầy đủ và giao tận bếp đúng lịch.
       </>
     ),
     formRibbon: "XÁC NHẬN TRONG 2 GIỜ LÀM VIỆC",

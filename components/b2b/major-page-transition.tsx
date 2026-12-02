@@ -155,6 +155,7 @@ type TransitionRun = {
 const DEFAULT_BADGE = "THỰC PHẨM SẠCH SỐ 1 · TƯƠI MỚI MỖI NGÀY";
 const PACK_STAGE_MS = 860;
 const DISPERSE_DURATION_MS = 640;
+const MAX_HOLD_FOR_ROUTE_MS = 6500;
 
 export function MajorPageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -162,7 +163,10 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rootMptRef = useRef<HTMLDivElement>(null);
+  const currentPathRef = useRef<string>(normalizeMajorPath(pathname || "/"));
   const prevPathRef = useRef<string>(normalizeMajorPath(pathname || "/"));
+  const pendingNavRef = useRef<{ href: string; runId: number; startedAt: number } | null>(null);
+  const releaseDisperseRef = useRef<(() => void) | null>(null);
   const lastTriggerRef = useRef<{ href: string; time: number }>({ href: "", time: 0 });
   const timersRef = useRef<number[]>([]);
   const rafRef = useRef<number>(0);
@@ -177,9 +181,13 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
       preloadAllFoodCutouts();
     };
 
-    if (document.documentElement.classList.contains("tps1-intro-docking")) {
+    if (
+      document.documentElement.classList.contains("tps1-intro-docking") ||
+      document.documentElement.classList.contains("tps1-3d-boot") ||
+      window.location.pathname === "/"
+    ) {
       window.addEventListener("tps1-intro-finished", startPreload, { once: true });
-      timerId = window.setTimeout(startPreload, 2600);
+      timerId = window.setTimeout(startPreload, 9500);
       return () => {
         window.removeEventListener("tps1-intro-finished", startPreload);
         window.clearTimeout(timerId);
@@ -200,21 +208,27 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
   }, []);
 
   const runTransition = useCallback(
-    (rawHref: string) => {
+    (rawHref: string, fromPathnameChange = false) => {
       const cleanPath = normalizeMajorPath(rawHref);
       if (isMajorPageTransitionSuppressed(cleanPath)) return;
       const meta = MAJOR_NAV_PAGES[cleanPath];
       if (!meta) return;
 
       const now = Date.now();
-      if (lastTriggerRef.current.href === cleanPath && now - lastTriggerRef.current.time < 1600) {
+      if (lastTriggerRef.current.href === cleanPath && now - lastTriggerRef.current.time < 1200) {
         return;
       }
 
       lastTriggerRef.current = { href: cleanPath, time: now };
       clearTimers();
+      releaseDisperseRef.current = null;
       seqRef.current += 1;
       const runId = seqRef.current;
+
+      // Ghi nhận đích đang chuyển tới để khi pathname thực sự đổi xong -> MỞ MÀN LUÔN, tuyệt đối KHÔNG chạy lại lần 2!
+      pendingNavRef.current = fromPathnameChange
+        ? null
+        : { href: cleanPath, runId, startedAt: now };
 
       setTransition({
         id: runId,
@@ -227,16 +241,21 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
         badge: meta.badge ?? DEFAULT_BADGE,
       });
 
-      // Failsafe unmount
+      // Failsafe unmount (kể cả khi mạng/compile chậm tối đa MAX_HOLD_FOR_ROUTE_MS)
       const safetyTimer = window.setTimeout(() => {
+        if (pendingNavRef.current?.runId === runId) {
+          pendingNavRef.current = null;
+        }
+        releaseDisperseRef.current = null;
         setTransition((prev) => (prev && prev.id === runId ? null : prev));
-      }, PACK_STAGE_MS + DISPERSE_DURATION_MS + 650);
+      }, MAX_HOLD_FOR_ROUTE_MS + DISPERSE_DURATION_MS + 650);
       timersRef.current.push(safetyTimer);
     },
     [clearTimers]
   );
 
   const activeRunId = transition?.id ?? null;
+  const activeRunHref = transition?.href ?? "";
   const activeZoomPct = transition?.zoomPct ?? 100;
 
   // Phase 1 (0ms -> 860ms): Full-viewport 3-Tier Tight Packing Elastic Pop-In -> Phase 2 (860ms -> 1500ms): Card exits first, then In-Place Circular Wave Reveal
@@ -277,6 +296,12 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
 
       setTransition((prev) => (prev && prev.id === runId ? { ...prev, phase: "disperse" } : prev));
 
+      // Hẹn giờ nền để pha disperse vẫn tự kết thúc đúng hạn ngay cả khi tab đang bị ẩn (rAF tạm dừng)
+      const bgDisperseDoneTimer = window.setTimeout(() => {
+        setTransition((prev) => (prev && prev.id === runId ? null : prev));
+      }, DISPERSE_DURATION_MS + 60);
+      timersRef.current.push(bgDisperseDoneTimer);
+
       const disperseStartMs = performance.now();
       const tickDisperse = (nowMs: number) => {
         const dispElapsed = nowMs - disperseStartMs;
@@ -296,11 +321,37 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
       rafRef.current = window.requestAnimationFrame(tickDisperse);
     };
 
+    let packReady = false;
+    const tryDisperseWhenRouteReady = () => {
+      if (dispersed) return;
+      packReady = true;
+      // Chỉ mở màn khi trang đích đã thực sự mount (pathname === activeRunHref) hoặc đã quá thời gian chờ an toàn!
+      if (currentPathRef.current === activeRunHref || !pendingNavRef.current) {
+        triggerDisperse();
+      } else {
+        // Giữ màn đóng êm cho tới khi useEffect([pathname]) gọi releaseDisperseRef.current()!
+        releaseDisperseRef.current = () => {
+          if (packReady && !dispersed) {
+            triggerDisperse();
+          }
+        };
+        const maxHoldTimer = window.setTimeout(() => {
+          if (!dispersed) {
+            if (pendingNavRef.current?.runId === runId) {
+              pendingNavRef.current = null;
+            }
+            triggerDisperse();
+          }
+        }, MAX_HOLD_FOR_ROUTE_MS);
+        timersRef.current.push(maxHoldTimer);
+      }
+    };
+
     const tick = (nowMs: number) => {
       const elapsed = nowMs - startMs;
 
       if (elapsed >= PACK_STAGE_MS) {
-        triggerDisperse();
+        tryDisperseWhenRouteReady();
         return;
       }
 
@@ -313,7 +364,7 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
           frozenStaticFrame = true;
           rafRef.current = 0;
           const remaining = Math.max(0, PACK_STAGE_MS - elapsed);
-          const waitTimer = window.setTimeout(triggerDisperse, remaining);
+          const waitTimer = window.setTimeout(tryDisperseWhenRouteReady, remaining);
           timersRef.current.push(waitTimer);
           return;
         }
@@ -322,21 +373,26 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
       rafRef.current = window.requestAnimationFrame(tick);
     };
 
+    // Hẹn giờ nền song song với rAF để pha pack vẫn hoàn tất đúng 860ms kể cả khi người dùng chuyển sang tab khác!
+    const bgPackTimer = window.setTimeout(tryDisperseWhenRouteReady, PACK_STAGE_MS);
+    timersRef.current.push(bgPackTimer);
+
     rafRef.current = window.requestAnimationFrame(tick);
 
     return () => {
+      releaseDisperseRef.current = null;
       if (rafRef.current) {
         window.cancelAnimationFrame(rafRef.current);
         rafRef.current = 0;
       }
     };
-  }, [activeRunId, activeZoomPct]);
+  }, [activeRunId, activeRunHref, activeZoomPct]);
 
   useEffect(() => {
     const handleCustomEvent = (ev: Event) => {
       const customEv = ev as CustomEvent<{ href?: string }>;
       if (customEv.detail?.href) {
-        runTransition(customEv.detail.href);
+        runTransition(customEv.detail.href, false);
       }
     };
     window.addEventListener("tps1:major-page-transition", handleCustomEvent);
@@ -347,14 +403,28 @@ export function MajorPageTransition({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const nextPath = normalizeMajorPath(pathname || "/");
+    currentPathRef.current = nextPath;
     const prevPath = prevPathRef.current;
     prevPathRef.current = nextPath;
 
     if (nextPath === prevPath) return;
+
+    // Nếu trang mới vừa tải xong khớp với đích đang mở màn chuyển trang -> MỞ MÀN NGAY (KHÔNG bao giờ chạy lại hoạt ảnh lần 2!)
+    if (pendingNavRef.current && pendingNavRef.current.href === nextPath) {
+      pendingNavRef.current = null;
+      const release = releaseDisperseRef.current;
+      releaseDisperseRef.current = null;
+      if (release) {
+        const id = window.requestAnimationFrame(() => release());
+        return () => window.cancelAnimationFrame(id);
+      }
+      return;
+    }
+
     if (!Object.prototype.hasOwnProperty.call(MAJOR_NAV_PAGES, nextPath)) return;
 
     const id = window.requestAnimationFrame(() => {
-      runTransition(nextPath);
+      runTransition(nextPath, true);
     });
     return () => window.cancelAnimationFrame(id);
   }, [pathname, runTransition]);

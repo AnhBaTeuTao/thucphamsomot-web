@@ -32,7 +32,6 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-synthesis: none;
   overflow-x: clip;
 }
 
@@ -14153,7 +14152,7 @@ html.tps1-intro-docking .partner-ribbon__track {
 
 .b2b-pillars-head {
   text-align: center;
-  max-width: 680px;
+  max-width: 960px;
   margin: 0 auto 48px;
 }
 
@@ -17995,7 +17994,7 @@ html.tps1-intro-docking .partner-ribbon__track {
 }
 
 .sp-guide-header {
-  max-width: 72ch;
+  max-width: 100%;
   margin: 0 0 40px;
   text-align: left;
 }
@@ -19931,7 +19930,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-synthesis: none;
 }
 
 /* 22.2 Nhấn ý quan trọng trong đoạn văn dài (không áp dụng cho bài viết Blog)
@@ -19962,57 +19960,15 @@ body {
   font-weight: inherit;
 }
 
-/* 22.3 Chuẩn hóa font-weight: 700 (Bold) & line-height >= 1.34 cho toàn bộ tiêu đề Tiếng Việt & Tiếng Anh:
-   Ở Be Vietnam Pro weight 800/900 (hoặc 850 bị làm tròn lên 900), dấu mũ trên chữ "ế, ề, ố, ấ" bị cắt nhánh trái
-   nhìn như mất dấu và dấu hỏi trên chữ "ủ, ử, ẩ" bị đặc ruột. Weight 700 giữ mọi nét dấu tách bạch, sắc nét 100%. */
-h1,
-h2,
-h3,
-h4,
-.section-title,
-.section-title-light,
-.b2b-hero__title,
-.b2b-pillars-head__title,
-.b2b-catalog-header__title,
-.b2b-about-hero__title,
-.b2b-process-hero__title,
-.ind-hero__title,
-.sp-hero-title,
-.sp-guide-title,
-.sp-process-title,
-.sp-cta-title,
-.tps1-panorama-head__title,
-.tps1-about-cta__title,
-.nh-section-head__title,
-.b2b-timeline__title,
-.b2b-policy-title,
-.blog-header__title,
-.blog-featured-card__title,
-.blog-recent-card__title,
-.blog-grid-card__title,
-.blog-related-card__title,
-.ind-bento-card__title,
-.ind-faq-card__q,
-.tps1-faq-row__q,
-.tps1-editorial-featured__body h3,
-.tps1-editorial-row__content h3,
-.tps1-wave-station__text h3,
-.tps1-pearl-panel__title-row h3 {
-  font-weight: 700 !important;
-  line-height: 1.34 !important;
-  letter-spacing: -0.01em;
-}
-
-/* 22.4 Ảnh 4 (/gioi-thieu): Tiêu đề "Phía sau mỗi bữa ăn ngon..." gọn 2 dòng trên máy tính,
-   không bao giờ bị cắt thành 3 dòng chật hẹp hay dính dấu "ộ" vào dấu "ẩ" */
+/* 22.3 Giữ nguyên độ dày tiêu đề (font-weight: 900 / 800) chuẩn bản server https://thucphamsomot.vn */
 .tps1-about-story__title {
   font-size: clamp(1.52rem, 1.15rem + 0.95vw, 1.98rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.38 !important;
-  letter-spacing: -0.012em !important;
-  max-width: 26ch !important;
+  font-weight: 900;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
+  max-width: 100% !important;
   margin-bottom: 18px !important;
-  text-wrap: balance;
+  text-wrap: wrap !important;
 }
 
 .tps1-about-story__narrative p {
@@ -20054,10 +20010,43 @@ h4,
 /* 22.5 Ảnh 1 (TrustPillars 6 ô cam kết trên Trang chủ):
    Tăng kích thước tiêu đề & nội dung, dùng đúng font-weight: 700 để chữ "bếp", "của", "xuất" sắc nét 100% */
 .tps1-pillars-unified .b2b-pillars-head__title {
-  font-size: clamp(2rem, 1.55rem + 1.35vw, 2.85rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.34 !important;
+  font-size: clamp(1.9rem, 3.1vw, 2.55rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
   color: #0d231a !important;
+  text-wrap: wrap !important;
+}
+
+/* Chống ngắt đôi từ ghép tiếng Việt (như "khách | hàng", "thực | phẩm") do text-wrap: balance và khung max-width hẹp trên toàn site */
+h1,
+h2,
+h3,
+h4,
+.section-title,
+.section-title-light,
+.b2b-pillars-head__title,
+.b2b-catalog-header__title,
+.b2b-about-hero__title,
+.b2b-process-hero__title,
+.tps1-panorama-head__title,
+.tps1-about-cta__title,
+.nh-section-head__title,
+.b2b-timeline__title,
+.b2b-policy-title,
+.sp-guide-title,
+.sp-cta-title {
+  text-wrap: wrap !important;
+}
+
+.b2b-catalog-header,
+.tps1-sectors-head,
+.tps1-areas-luxury__head,
+.b2b-process__head,
+.tps1-about-certs__header,
+.tps1-panorama-head,
+.home-certs__header,
+.b2b-section-head {
+  max-width: min(100%, 960px);
 }
 
 .tps1-pillars-unified .b2b-pillars-head__desc {
@@ -20073,9 +20062,9 @@ h4,
 }
 
 .tps1-pillars-unified .b2b-pillar-card__title {
-  font-size: clamp(1.24rem, 1.04rem + 0.42vw, 1.44rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.38 !important;
+  font-size: clamp(1.12rem, 1.02rem + 0.25vw, 1.25rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.32 !important;
   color: #0d231a !important;
   letter-spacing: -0.01em !important;
   margin-bottom: 12px !important;
@@ -20234,10 +20223,10 @@ h4,
 
 /* 22.8 Toàn bộ các phần văn bản khác (Trang chủ, Danh mục, Quy trình, Liên hệ) */
 .b2b-catalog-card__title {
-  font-size: clamp(1.22rem, 1.02rem + 0.38vw, 1.4rem) !important;
-  line-height: 1.36 !important;
+  font-size: clamp(1.28rem, 1.1rem + 0.4vw, 1.5rem) !important;
+  line-height: 1.22 !important;
   color: #0d231a !important;
-  font-weight: 700 !important;
+  font-weight: 900 !important;
 }
 
 .b2b-catalog-card__desc {
@@ -20281,7 +20270,6 @@ h4,
 
 @media (min-width: 769px) {
   .b2b-hero__sub,
-  .b2b-about-hero__desc,
   .ind-hero__desc,
   .tps1-about-story__narrative p,
   .tps1-editorial-featured__body p,
@@ -20317,6 +20305,7 @@ h4,
   word-spacing: normal !important;
 }
 
+.b2b-about-hero__desc,
 .tps1-about-certs__desc,
 .b2b-cta-band__desc,
 .tps1-about-cta__desc,
@@ -20335,7 +20324,6 @@ h4,
 
 @media (max-width: 768px) {
   .b2b-hero__sub,
-  .b2b-about-hero__desc,
   .ind-hero__desc,
   .tps1-about-story__narrative p,
   .tps1-editorial-featured__body p,

@@ -399,8 +399,8 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
                 </>
               ) : (
                 <>
-                  Vững nguồn thực phẩm,<br />
-                  <span style={{ color: "#4ade80" }}>trọn vẹn từng bữa ăn</span>
+                  Thực phẩm rõ nguồn gốc,<br />
+                  <span style={{ color: "#4ade80" }}>giao theo nhu cầu của bếp</span>
                 </>
               )}
             </h1>
@@ -408,14 +408,12 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
               {isEn ? (
                 <>
                   Officially operating since 2017, Thuc Pham So Mot Co., Ltd. (TPS1) delivers{" "}
-                  <strong className="b2b-hero__sub-hl">a diverse range of traceable food ingredients</strong>{" "}
+                  a diverse range of traceable food ingredients{" "}
                   to restaurants, eateries, corporate canteens, schools, hospitals, and industrial kitchens.
                 </>
               ) : (
                 <>
-                  Công ty TNHH Thực Phẩm Số Một (TPS1) chính thức hoạt động từ năm 2017, mang{" "}
-                  <strong className="b2b-hero__sub-hl">đa dạng thực phẩm có nguồn gốc rõ ràng</strong>{" "}
-                  đến nhà hàng, quán ăn, bếp công ty, trường học, bệnh viện và bếp ăn công nghiệp.
+                  Công ty TNHH Thực Phẩm Số Một Đồng Nai (TPS1) chính thức hoạt động từ năm 2017, mang đa dạng thực phẩm có nguồn gốc rõ ràng đến nhà hàng, quán ăn, bếp công ty, trường học, bệnh viện và bếp ăn công nghiệp.
                 </>
               )}
             </p>
@@ -434,7 +432,7 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
                 <h2 className="section-title tps1-about-story__title">
                   {isEn
                     ? "Behind every great meal is a thoughtfully prepared kitchen"
-                    : "Phía sau mỗi bữa ăn ngon là một gian bếp được chuẩn bị chu đáo"}
+                    : "Phía sau mỗi bữa ăn ngon là một\u00A0gian\u00A0bếp được chuẩn bị chu đáo"}
                 </h2>
 
                 <div className="tps1-about-story__narrative">
@@ -452,12 +450,10 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
                   ) : (
                     <>
                       <p>
-                        Người đứng bếp, dù ở nhà hàng hay bếp ăn công ty, đều cần{" "}
-                        <strong className="tps1-key-hl">nguyên liệu tươi, đúng quy cách và về đến nơi đúng giờ</strong>. Chỉ một chuyến hàng đến trễ cũng đủ khiến cả một ca nấu bị xáo trộn.
+                        Người đứng bếp, dù ở nhà hàng hay bếp ăn công ty, đều cần nguyên liệu tươi, đúng quy cách và về đến nơi đúng giờ. Chỉ một chuyến hàng đến trễ cũng đủ khiến cả một ca nấu bị xáo trộn.
                       </p>
                       <p>
-                        TPS1 nhận về mình phần lo nguồn hàng ấy. Kho bãi, đội xe lạnh và khâu sơ chế đều hướng về một mục tiêu:{" "}
-                        <strong className="tps1-key-hl">hàng đến bếp đúng giờ, đúng quy cách</strong>, để người đứng bếp dành trọn tâm sức cho từng món ăn.
+                        TPS1 tổ chức thu mua, sơ chế, bảo quản và giao thực phẩm theo nhu cầu của từng bếp. Kho bãi và đội xe lạnh giúp hàng được giữ lạnh, giao đúng giờ và đúng quy cách đã thống nhất.
                       </p>
                     </>
                   )}
@@ -513,9 +509,7 @@ export function AboutPageClient({ locale = "vi" }: { locale?: "vi" | "en" }) {
                 </>
               ) : (
                 <>
-                  TPS1 sở hữu giấy chứng nhận{" "}
-                  <strong className="tps1-key-hl">cơ sở đủ điều kiện an toàn thực phẩm, ISO 22000:2018, HACCP</strong> và hợp đồng{" "}
-                  <strong className="tps1-key-hl">bảo hiểm trách nhiệm sản phẩm với tổng hạn mức 5 tỷ đồng</strong>. Toàn bộ hồ sơ sẵn sàng được cung cấp khi quý doanh nghiệp, nhà trường cần thẩm định nhà cung cấp.
+                  TPS1 sở hữu giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm, ISO 22000:2018, HACCP và hợp đồng bảo hiểm trách nhiệm sản phẩm với tổng hạn mức 5 tỷ đồng. Toàn bộ hồ sơ sẵn sàng được cung cấp khi quý doanh nghiệp, nhà trường cần thẩm định nhà cung cấp.
                 </>
               )}
             </p>

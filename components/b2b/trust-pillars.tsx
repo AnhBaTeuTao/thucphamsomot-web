@@ -32,19 +32,17 @@ const texts: Record<"vi" | "en", LocaleCopy> = {
     title: "Vì sao khách hàng chọn TPS1?",
     desc: (
       <>
-        <strong className="tps1-key-hl">Nguồn gốc thực phẩm, lịch giao hàng, giá cả và hóa đơn</strong> là những điều khách hàng cần biết rõ khi chọn nhà cung cấp.
+        Nguồn gốc thực phẩm, lịch giao hàng, giá cả và hóa đơn là những điều khách hàng cần biết rõ khi chọn nhà cung cấp.
       </>
     ),
     pillars: [
       {
         tone: 1,
         icon: ShieldCheck,
-        title: "Chứng từ đầy đủ, truy xuất từng lô",
+        title: "Có chứng từ đầy đủ, truy xuất tới từng lô",
         desc: (
           <>
-            Khi cần kiểm tra nguồn hàng, khách hàng có thể yêu cầu TPS1 cung cấp{" "}
-            <strong className="tps1-key-hl">hồ sơ an toàn thực phẩm</strong> và các{" "}
-            <strong className="tps1-key-hl">chứng từ pháp lý</strong> liên quan.
+            Khi cần kiểm tra nguồn hàng, khách hàng có thể yêu cầu TPS1 cung cấp hồ sơ an toàn thực phẩm và các chứng từ pháp lý liên quan.
           </>
         ),
       },
@@ -54,9 +52,7 @@ const texts: Record<"vi" | "en", LocaleCopy> = {
         title: "Giao hàng theo lịch của bếp",
         desc: (
           <>
-            Khách hàng có thể đặt lịch{" "}
-            <strong className="tps1-key-hl">giao theo ca, theo ngày hoặc theo tuần</strong> để phù hợp với giờ chuẩn bị và nấu ăn. Thực phẩm được vận chuyển bằng{" "}
-            <strong className="tps1-key-hl">xe lạnh chuyên dụng</strong> để giữ độ tươi khi đến bếp.
+            Khách hàng có thể đặt lịch giao theo ca, theo ngày hoặc theo tuần để phù hợp với giờ chuẩn bị và nấu ăn. Thực phẩm được vận chuyển bằng xe lạnh chuyên dụng để giữ độ tươi khi đến bếp.
           </>
         ),
       },
@@ -66,8 +62,7 @@ const texts: Record<"vi" | "en", LocaleCopy> = {
         title: "Báo giá trong 24 giờ",
         desc: (
           <>
-            TPS1 gửi <strong className="tps1-key-hl">báo giá riêng</strong> cho từng khách hàng, dựa trên{" "}
-            <strong className="tps1-key-hl">số lượng và tần suất đặt hàng thực tế</strong>.
+            TPS1 gửi báo giá riêng cho từng khách hàng, dựa trên số lượng và tần suất đặt hàng thực tế.
           </>
         ),
       },
@@ -77,8 +72,7 @@ const texts: Record<"vi" | "en", LocaleCopy> = {
         title: "Phục vụ từ năm 2017",
         desc: (
           <>
-            TPS1 đang cung cấp thực phẩm cho{" "}
-            <strong className="tps1-key-hl">hơn 109 doanh nghiệp và bếp ăn</strong>, gồm nhà hàng, bếp công ty và trường học.
+            TPS1 đang cung cấp thực phẩm cho hơn 109 doanh nghiệp và bếp ăn, gồm nhà hàng, bếp công ty và trường học.
           </>
         ),
       },
@@ -88,8 +82,7 @@ const texts: Record<"vi" | "en", LocaleCopy> = {
         title: "Hóa đơn VAT đầy đủ",
         desc: (
           <>
-            Xuất <strong className="tps1-key-hl">hóa đơn điện tử hợp lệ</strong>, hỗ trợ chuyển khoản và{" "}
-            <strong className="tps1-key-hl">công nợ theo thỏa thuận</strong>.
+            Xuất hóa đơn điện tử hợp lệ, hỗ trợ chuyển khoản và công nợ theo thỏa thuận.
           </>
         ),
       },
@@ -99,8 +92,7 @@ const texts: Record<"vi" | "en", LocaleCopy> = {
         title: "Danh mục 5.000+ sản phẩm",
         desc: (
           <>
-            Khách hàng có thể đặt rau củ, thịt cá, hàng đông lạnh, gia vị, đồ khô và thực phẩm chay từ{" "}
-            <strong className="tps1-key-hl">cùng một nhà cung cấp</strong>.
+            Khách hàng có thể đặt rau củ, thịt cá, hàng đông lạnh, gia vị, đồ khô và thực phẩm chay từ cùng một nhà cung cấp.
           </>
         ),
       },

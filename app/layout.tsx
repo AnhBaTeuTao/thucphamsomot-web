@@ -56,6 +56,8 @@ export const metadata: Metadata = {
 
 const EXTENSION_ATTR_CLEANUP_SCRIPT = `(function(){var A=["bis_skin_checked","bis_register","bis_size","bis_id"],S="[bis_skin_checked],[bis_register],[bis_size],[bis_id]";function clean(r){if(!r||r.nodeType!==1)return;for(var i=0;i<A.length;i++){if(r.hasAttribute(A[i]))r.removeAttribute(A[i]);}var els=r.querySelectorAll(S);for(var j=0;j<els.length;j++){var el=els[j];for(var k=0;k<A.length;k++){if(el.hasAttribute(A[k]))el.removeAttribute(A[k]);}}}clean(document.documentElement);if(typeof MutationObserver==="undefined")return;var obs=new MutationObserver(function(list){for(var i=0;i<list.length;i++){var m=list[i];if(m.type==="attributes"){var t=m.target;if(t&&t.nodeType===1&&m.attributeName&&t.hasAttribute(m.attributeName))t.removeAttribute(m.attributeName);}else if(m.type==="childList"){for(var j=0;j<m.addedNodes.length;j++){if(m.addedNodes[j].nodeType===1)clean(m.addedNodes[j]);}}}});obs.observe(document.documentElement,{attributes:true,childList:true,subtree:true,attributeFilter:A});var done=function(){setTimeout(function(){obs.disconnect();},4000);};if(document.readyState==="complete")done();else window.addEventListener("load",done,{once:true});})();`;
 
+const INTRO_3D_BOOT_CURTAIN_SCRIPT = `(function(){try{window.__tps1InitialPath=window.location.pathname;if(window.location.pathname!=="/")return;var p=new URLSearchParams(window.location.search);var m=(p.get("intro")||"").toLowerCase();var envMode=${JSON.stringify(process.env.NEXT_PUBLIC_HOME_INTRO_MODE || "3d")};if(m==="2d"||m==="legacy"||m==="old"||(!m&&(envMode==="2d"||envMode==="legacy")))return;document.documentElement.classList.add("tps1-3d-boot");setTimeout(function(){document.documentElement.classList.remove("tps1-3d-boot");},3500);}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi" suppressHydrationWarning>
@@ -63,6 +65,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: EXTENSION_ATTR_CLEANUP_SCRIPT }}
+        />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `html.tps1-3d-boot::before{content:"";position:fixed;inset:0;z-index:10000;background:#07120a;pointer-events:none;}`,
+          }}
+        />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: INTRO_3D_BOOT_CURTAIN_SCRIPT }}
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         {/* Site images are resized by wsrv.nl (lib/image-loader.ts); the hero image is the LCP. */}

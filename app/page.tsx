@@ -1,5 +1,5 @@
 import { makeMetadata } from "@/lib/seo";
-import { HomeIntroLoader } from "@/components/b2b/home-intro-loader";
+import { HomeIntroSwitcher } from "@/components/b2b/home-intro-switcher";
 import { B2BHeroSection } from "@/components/b2b/hero-section";
 import { PartnerRibbon } from "@/components/b2b/partner-ribbon";
 import { TrustPillars } from "@/components/b2b/trust-pillars";
@@ -14,7 +14,7 @@ import {
 } from "@/components/b2b/home-sections";
 
 export const metadata = makeMetadata({
-  title: "Nhà cung cấp thực phẩm cho nhà hàng, bếp ăn tại Đồng Nai | TPS1",
+  title: "Cung cấp thực phẩm Đồng Nai cho bếp ăn công nghiệp, trường học, nhà hàng",
   description:
     "Gửi trọn an tâm trong từng bữa ăn. TPS1 cung cấp rau củ, thịt cá, hàng đông lạnh, đồ khô cho nhà hàng, quán ăn, bếp công ty, trường học tại Đồng Nai, TP.HCM.",
   path: "/",
@@ -23,8 +23,8 @@ export const metadata = makeMetadata({
 export default function HomePage() {
   return (
     <main>
-      {/* 0. CINEMATIC LOGO INTRO & HEADER DOCKING */}
-      <HomeIntroLoader />
+      {/* 0. CINEMATIC LOGO INTRO & HEADER DOCKING (3D mặc định, bảo lưu bản 2D tại ?intro=2d) */}
+      <HomeIntroSwitcher />
 
       {/* 1. HERO SECTION */}
       <B2BHeroSection />

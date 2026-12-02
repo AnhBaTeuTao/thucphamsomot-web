@@ -419,14 +419,13 @@ export function HomeIntroLoader() {
     setMetrics(initialMetrics);
     /* eslint-enable react-hooks/set-state-in-effect */
 
-    // Đợi giải mã xong ảnh Logo (<=110ms) + 2 nhịp rAF để trình duyệt hoàn tất layout ban đầu rồi mới kích hoạt Pha 1
-    // Giúp hiệu ứng mọc 3 lá + vòng cam chạy mượt 100% ở 60/120fps, không bao giờ bị khựng hay cắt xén
+    // Nếu tab đang ẩn (mở trang ở tab nền), không chờ rAF (bị trình duyệt tạm dừng) mà chạy luôn theo thời gian thực để xong đúng tiến độ!
     warmDecodeLogo().then(() => {
       if (cancelled) return;
-      raf1 = window.requestAnimationFrame(() => {
+      const startTimeline = () => {
         if (cancelled) return;
         setPhaseSync("emblem");
-        raf2 = window.requestAnimationFrame(() => {
+        const scheduleStages = () => {
           if (cancelled) return;
 
           // Nhịp 2 (740ms -> 1620ms): Sau khi 3 chiếc lá + vòng cam nở trọn vẹn & mượt mà (0ms..720ms), trượt Emblem + mở chữ + Slogan + 3 viên thuốc
@@ -457,8 +456,18 @@ export function HomeIntroLoader() {
             cleanupDom();
             setPhaseSync("done");
           }, 2080);
-        });
-      });
+        };
+        if (document.hidden) {
+          schedule(scheduleStages, 0);
+        } else {
+          raf2 = window.requestAnimationFrame(scheduleStages);
+        }
+      };
+      if (document.hidden) {
+        schedule(startTimeline, 0);
+      } else {
+        raf1 = window.requestAnimationFrame(startTimeline);
+      }
     });
 
     return () => {
@@ -479,20 +488,14 @@ export function HomeIntroLoader() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") triggerSkip();
     };
-    const handleVisibility = () => {
-      if (!rootRef.current) return;
-      rootRef.current.classList.toggle("tps1-intro--paused", document.hidden);
-    };
 
     window.addEventListener("resize", handleResize);
     window.addEventListener("orientationchange", handleResize);
     window.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("visibilitychange", handleVisibility);
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("orientationchange", handleResize);
       window.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [phase, triggerSkip]);
 

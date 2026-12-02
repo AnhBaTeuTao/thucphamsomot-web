@@ -8,9 +8,9 @@ import { INDUSTRY_SECTORS } from "@/lib/industries-showcase";
 import { IndustrySpotlight } from "@/components/b2b/industry-spotlight";
 
 export const metadata: Metadata = makeMetadata({
-  title: "Hệ sinh thái 6 mô hình bếp ăn B2B | Thực Phẩm Số Một",
+  title: "Thực phẩm cho nhà hàng, quán ăn, bếp ăn, trường học",
   description:
-    "Khám phá đặc thù vận hành, tiêu chuẩn sơ chế và lịch xe lạnh riêng cho 6 mô hình bếp ăn: Nhà hàng, Quán ăn F&B, Trường học, Nhà máy KCN, Bệnh viện và Suất ăn.",
+    "TPS1 cung cấp nguyên liệu cho nhà hàng, quán ăn, bếp công ty, trường học, bệnh viện và đơn vị suất ăn. Quy cách hàng hóa và lịch giao được sắp xếp theo nhu cầu của từng đơn vị.",
   path: "/nganh-hang",
 });
 
@@ -53,12 +53,11 @@ export default function NganhHangPage() {
               Ngành hàng phục vụ
             </div>
             <h1 className="b2b-process-hero__title">
-              Mỗi gian bếp<br />
-              <span style={{ color: "#4ade80" }}>một nhịp vận hành riêng</span>
+              Thực phẩm<br />
+              <span style={{ color: "#4ade80" }}>cho từng loại hình bếp ăn</span>
             </h1>
             <p className="b2b-process-hero__desc">
-              Từ nhà hàng, quán ăn đến bếp nhà máy, trường học và bệnh viện, TPS1 chuẩn hóa{" "}
-              <strong className="b2b-hero__sub-hl">quy cách sơ chế, lịch xe lạnh và hồ sơ pháp lý</strong> khớp với từng gian bếp.
+              TPS1 cung cấp nguyên liệu cho nhà hàng, quán ăn, bếp công ty, trường học, bệnh viện và đơn vị suất ăn. Quy cách hàng hóa và lịch giao được sắp xếp theo nhu cầu của từng đơn vị.
             </p>
           </div>
         </div>
@@ -186,7 +185,7 @@ export default function NganhHangPage() {
                 Nhận báo giá riêng cho gian bếp trong 24 giờ
               </h2>
               <p className="tps1-about-cta__desc">
-                Gửi danh sách nguyên liệu hoặc thực đơn tuần, TPS1 sẽ thiết kế bảng giá sỉ và lịch xe lạnh khớp với giờ nhận hàng của bếp.
+                Hãy gọi cho TPS1. Đội kinh doanh sẽ lắng nghe nhu cầu và đề xuất danh mục hàng, lịch giao, báo giá phù hợp với gian bếp của quý khách.
               </p>
               <div className="nh-horizon-cta__actions">
                 <Link href="/bao-gia" className="btn-hero-primary tps1-about-cta__btn">

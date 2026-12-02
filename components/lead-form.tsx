@@ -22,7 +22,7 @@ const FORM_COPY = {
     descQuote:
       "Để lại thông tin nhu cầu, đội ngũ TPS1 sẽ gửi phương án báo giá phù hợp nhất trong vòng 24 giờ.",
     descContact:
-      "Để lại thông tin liên hệ, đội ngũ TPS1 sẽ phản hồi và tư vấn nhanh chóng cho Quý khách.",
+      "Để lại thông tin, TPS1 sẽ xác nhận trong 2 giờ làm việc.",
     nameLabel: "Họ tên",
     phoneLabel: "Số điện thoại",
     companyLabel: "Công ty",

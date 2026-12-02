@@ -222,9 +222,20 @@ function sleep(ms: number): Promise<void> {
 }
 
 function waitTwoFrames(): Promise<void> {
+  if (typeof document !== "undefined" && document.hidden) {
+    return new Promise((resolve) => window.setTimeout(resolve, 16));
+  }
   return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(fallbackTimer);
+      resolve();
+    };
+    const fallbackTimer = window.setTimeout(done, 120);
     window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => resolve());
+      window.requestAnimationFrame(done);
     });
   });
 }
