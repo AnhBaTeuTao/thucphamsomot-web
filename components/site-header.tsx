@@ -708,10 +708,10 @@ function SiteHeaderChrome({ pathname }: { pathname: string }) {
               <Link
                 href={orderAppUrl}
                 className="btn-header-outline"
-                title={isEnglish ? "VIP Partner Portal" : "Cổng Đối Tác VIP"}
+                title={isEnglish ? "Order Online" : "Đặt hàng trực tuyến"}
               >
                 <Users size={14} aria-hidden="true" />
-                <span className="btn-header-outline__label">{isEnglish ? "VIP Portal" : "Cổng Đối Tác VIP"}</span>
+                <span className="btn-header-outline__label">{isEnglish ? "Order Online" : "Đặt hàng trực tuyến"}</span>
               </Link>
               <Link
                 href={isEnglish ? "/en/bao-gia" : "/bao-gia"}
@@ -747,7 +747,7 @@ function SiteHeaderChrome({ pathname }: { pathname: string }) {
               onClick={closeMobileMenus}
             >
               <Users size={16} aria-hidden="true" />
-              {isEnglish ? "VIP Portal" : "Cổng Đối Tác VIP"}
+              {isEnglish ? "Order Online" : "Đặt hàng trực tuyến"}
             </Link>
             <Link
               href={isEnglish ? "/en/bao-gia" : "/bao-gia"}
