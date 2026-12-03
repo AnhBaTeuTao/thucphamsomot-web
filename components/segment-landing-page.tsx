@@ -61,8 +61,32 @@ function getTrustIcon(title: string) {
   return CheckCircle2;
 }
 
+type TrustTone = "amber" | "emerald" | "sky" | "orange";
+function getTrustTone(title: string): TrustTone {
+  const lower = title.toLowerCase();
+  if (lower.includes("vat") || lower.includes("hóa đơn")) return "amber";
+  if (lower.includes("iso") || lower.includes("haccp")) return "emerald";
+  if (lower.includes("bảo hiểm") || lower.includes("5.000") || lower.includes("mặt hàng")) return "sky";
+  if (lower.includes("giao") || lower.includes("hẹn")) return "orange";
+  if (lower.includes("khách hàng")) return "sky";
+  return "emerald";
+}
+
+type CategoryTone = "garden" | "coral" | "ocean" | "arctic" | "spice" | "herb";
+function getCategoryTone(title: string): CategoryTone {
+  const lower = title.toLowerCase();
+  if (lower.includes("rau") || lower.includes("củ")) return "garden";
+  if (lower.includes("thịt") || lower.includes("gia cầm") || lower.includes("bò") || lower.includes("heo")) return "coral";
+  if (lower.includes("hải sản") || lower.includes("cá") || lower.includes("tôm")) return "ocean";
+  if (lower.includes("đông lạnh") || lower.includes("cấp đông")) return "arctic";
+  if (lower.includes("gia vị") || lower.includes("đồ khô")) return "spice";
+  return "herb";
+}
+
 const audienceIcons = [Building2, Briefcase, HeartPulse, Home];
+const audienceTones = ["emerald", "sky", "coral", "amber"] as const;
 const pillarIcons = [ClipboardCheck, Clock, ShieldCheck];
+const pillarTones = ["emerald", "orange", "sky"] as const;
 const categoryIcons = [Leaf, Beef, Fish, Snowflake, UtensilsCrossed, Sprout];
 const stepTitles = [
   "Gửi danh mục & lịch bếp",
@@ -139,8 +163,9 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
           <div className="seg-trust-grid" aria-label="Cam kết của TPS1">
             {config.trust.map((item) => {
               const Icon = getTrustIcon(item.title);
+              const tone = getTrustTone(item.title);
               return (
-                <div key={item.title} className="seg-trust-card">
+                <div key={item.title} className="seg-trust-card" data-tone={tone}>
                   <div className="seg-trust-card__icon" aria-hidden="true">
                     <Icon size={22} strokeWidth={2} />
                   </div>
@@ -166,7 +191,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
             {config.targets.map((target, idx) => {
               const Icon = audienceIcons[idx % audienceIcons.length];
               return (
-                <li key={target} className="seg-audience-card">
+                <li key={target} className="seg-audience-card" data-tone={audienceTones[idx % audienceTones.length]}>
                   <span className="seg-audience-card__icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={2} />
                   </span>
@@ -189,7 +214,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
             {config.sections.map((section, index) => {
               const Icon = pillarIcons[index % pillarIcons.length];
               return (
-                <article key={section.heading} className="seg-pillar-card">
+                <article key={section.heading} className="seg-pillar-card" data-tone={pillarTones[index % pillarTones.length]}>
                   <div className="seg-pillar-card__top">
                     <span className="seg-pillar-card__icon" aria-hidden="true">
                       <Icon size={21} strokeWidth={2} />
@@ -226,8 +251,9 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
           <div className="seg-cat-grid">
             {productGroups.map((group, idx) => {
               const Icon = categoryIcons[idx % categoryIcons.length];
+              const catTone = getCategoryTone(group.label);
               return (
-                <Link key={group.href} href={group.href} className="seg-cat-card">
+                <Link key={group.href} href={group.href} className="seg-cat-card" data-cat={catTone}>
                   <div>
                     <div className="seg-cat-card__head">
                       <span className="seg-cat-card__icon" aria-hidden="true">
@@ -248,7 +274,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
       </section>
 
       {/* 5. Connected 3-Step Workflow */}
-      <section className="seg-band seg-band--tint">
+      <section className="seg-band seg-band--warm">
         <div className="seg-shell">
           <div className="seg-head">
             <div className="seg-eyebrow">Quy trình hợp tác</div>
@@ -256,7 +282,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
           </div>
           <ol className="seg-steps">
             {config.steps.map((step, index) => (
-              <li key={step} className="seg-step-card">
+              <li key={step} className="seg-step-card" data-step={index + 1}>
                 <span className="seg-step-card__badge">0{index + 1}</span>
                 <h3 className="seg-step-card__title">{stepTitles[index] ?? `Bước ${index + 1}`}</h3>
                 <p>{bindViCompounds(step)}</p>
@@ -276,8 +302,8 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
               <p className="seg-desc">{config.customers.intro}</p>
             </div>
             <ul className="seg-audience-grid">
-              {config.customers.names.map((name) => (
-                <li key={name} className="seg-audience-card">
+              {config.customers.names.map((name, idx) => (
+                <li key={name} className="seg-audience-card" data-tone={audienceTones[idx % audienceTones.length]}>
                   <span className="seg-audience-card__icon" aria-hidden="true">
                     <PackageCheck size={18} strokeWidth={2} />
                   </span>
@@ -299,11 +325,19 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
           </div>
           <div className="seg-areas-panel">
             <div className="seg-areas-hub">
-              <span className="seg-areas-hub__tag">
-                <Truck size={18} aria-hidden="true" />
-                Kho trung tâm Tam Hiệp, Biên Hòa
-              </span>
-              <span>Xe lạnh chuyên dụng · Giao theo ca, theo ngày hoặc theo tuần</span>
+              <div className="seg-areas-hub__left">
+                <span className="seg-areas-hub__icon" aria-hidden="true">
+                  <Truck size={18} strokeWidth={2.2} />
+                </span>
+                <div className="seg-areas-hub__copy">
+                  <span className="seg-areas-hub__tag">
+                    <span className="seg-areas-hub__dot" aria-hidden="true" />
+                    Kho trung tâm Tam Hiệp, Biên&nbsp;Hòa
+                  </span>
+                  <span className="seg-areas-hub__sub">Điều phối trực tiếp khu vực Đông Nam Bộ</span>
+                </div>
+              </div>
+              <span className="seg-areas-hub__sla">Xe lạnh chuyên dụng · Giao theo ca, ngày hoặc tuần</span>
             </div>
             <ul className="seg-areas-grid">
               {serviceAreas.map((area) => (

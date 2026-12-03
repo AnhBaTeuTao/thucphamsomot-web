@@ -57,6 +57,7 @@ const regionHeroImages: Record<string, string> = {
 };
 
 const localSectionIcons = [HeartHandshake, Clock, CheckCircle2];
+const localPillarTones = ["emerald", "orange", "sky"] as const;
 
 export function LocalLandingPage({ config }: LocalLandingPageProps) {
   const heroImage = regionHeroImages[config.eyebrow] || brandAssets.coverFood;
@@ -102,7 +103,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
           </div>
 
           <div className="seg-trust-grid seg-trust-grid--3" aria-label="Cam kết giao hàng">
-            <div className="seg-trust-card">
+            <div className="seg-trust-card" data-tone="orange">
               <div className="seg-trust-card__icon" aria-hidden="true">
                 <Truck size={22} strokeWidth={2} />
               </div>
@@ -111,7 +112,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                 <span>Lịch giao thống nhất theo khung giờ của từng gian bếp.</span>
               </div>
             </div>
-            <div className="seg-trust-card">
+            <div className="seg-trust-card" data-tone="emerald">
               <div className="seg-trust-card__icon" aria-hidden="true">
                 <Award size={22} strokeWidth={2} />
               </div>
@@ -120,7 +121,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                 <span>Kiểm soát chất lượng từ khâu nhập hàng đến khi giao.</span>
               </div>
             </div>
-            <div className="seg-trust-card">
+            <div className="seg-trust-card" data-tone="sky">
               <div className="seg-trust-card__icon" aria-hidden="true">
                 <PackageCheck size={22} strokeWidth={2} />
               </div>
@@ -144,9 +145,10 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
           <div className="seg-local-bento">
             {config.sections.map((section, idx) => {
               const Icon = localSectionIcons[idx % localSectionIcons.length];
+              const tone = localPillarTones[idx % localPillarTones.length];
               if (idx === 0) {
                 return (
-                  <article key={section.heading} className="seg-local-featured">
+                  <article key={section.heading} className="seg-local-featured" data-tone="emerald">
                     <div style={{ display: "flex", flexDirection: "column" }}>
                       <div className="seg-pillar-card__top">
                         <span className="seg-pillar-card__icon" aria-hidden="true">
@@ -179,13 +181,16 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                         sizes="(max-width: 1024px) 100vw, 480px"
                         style={{ objectFit: "cover" }}
                       />
+                      <span className="seg-local-featured__caption">
+                        Kho lạnh &amp; đội ngũ TPS1 · {config.eyebrow}
+                      </span>
                     </div>
                   </article>
                 );
               }
 
               return (
-                <article key={section.heading} className="seg-pillar-card">
+                <article key={section.heading} className="seg-pillar-card" data-tone={tone}>
                   <div className="seg-pillar-card__top">
                     <span className="seg-pillar-card__icon" aria-hidden="true">
                       <Icon size={21} strokeWidth={2} />
@@ -250,7 +255,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
       )}
 
       {/* 4. Split Bottom CTA + Uniform Related Links */}
-      <section className="seg-band seg-band--tint seg-band--compact">
+      <section className="seg-band seg-band--warm seg-band--compact">
         <div className="seg-shell" style={{ display: "flex", flexDirection: "column", gap: 44 }}>
           <div className="seg-cta-banner">
             <div className="seg-cta-banner__copy">
