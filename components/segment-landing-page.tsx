@@ -28,28 +28,7 @@ import {
 import { FaqJsonLd } from "@/components/faq-json-ld";
 import { productGroups, serviceAreas, type SegmentLandingConfig } from "@/lib/segment-landing-content";
 import { siteConfig } from "@/lib/site";
-
-function bindViCompounds(text: string): string {
-  return text
-    .replace(/Đồng Nai/g, "Đồng\u00A0Nai")
-    .replace(/Biên Hòa/g, "Biên\u00A0Hòa")
-    .replace(/Bình Dương/g, "Bình\u00A0Dương")
-    .replace(/Long Thành/g, "Long\u00A0Thành")
-    .replace(/Nhơn Trạch/g, "Nhơn\u00A0Trạch")
-    .replace(/Trảng Bom/g, "Trảng\u00A0Bom")
-    .replace(/Vĩnh Cửu/g, "Vĩnh\u00A0Cửu")
-    .replace(/cơ quan/g, "cơ\u00A0quan")
-    .replace(/nhà máy/g, "nhà\u00A0máy")
-    .replace(/trường học/g, "trường\u00A0học")
-    .replace(/bệnh viện/g, "bệnh\u00A0viện")
-    .replace(/chất lượng/g, "chất\u00A0lượng")
-    .replace(/chi tiết/g, "chi\u00A0tiết")
-    .replace(/chứng nhận/g, "chứng\u00A0nhận")
-    .replace(/doanh nghiệp/g, "doanh\u00A0nghiệp")
-    .replace(/Doanh nghiệp/g, "Doanh\u00A0nghiệp")
-    .replace(/đúng hẹn/g, "đúng\u00A0hẹn")
-    .replace(/quyết toán/g, "quyết\u00A0toán");
-}
+import { bindViCompounds } from "@/lib/vi-typography";
 
 function getTrustIcon(title: string) {
   const lower = title.toLowerCase();
@@ -179,7 +158,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
       <section className="seg-band">
         <div className="seg-shell">
           <div className="seg-head">
-            <h2 className="seg-title">{config.targetsHeading}</h2>
+            <h2 className="seg-title">{bindViCompounds(config.targetsHeading)}</h2>
           </div>
           <ul className="seg-audience-grid">
             {config.targets.map((target, idx) => {
@@ -189,7 +168,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
                   <span className="seg-audience-card__icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={2} />
                   </span>
-                  <span>{target}</span>
+                  <span>{bindViCompounds(target)}</span>
                 </li>
               );
             })}
@@ -218,7 +197,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
                       {section.items.map((item) => (
                         <li key={item}>
                           <CheckCircle2 size={16} strokeWidth={2.2} aria-hidden="true" />
-                          <span>{item}</span>
+                          <span>{bindViCompounds(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -234,8 +213,8 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
       <section className="seg-band">
         <div className="seg-shell">
           <div className="seg-head">
-            <h2 className="seg-title">{config.productsHeading}</h2>
-            <p className="seg-desc">{config.productsIntro}</p>
+            <h2 className="seg-title">{bindViCompounds(config.productsHeading)}</h2>
+            <p className="seg-desc">{bindViCompounds(config.productsIntro)}</p>
           </div>
           <div className="seg-cat-grid">
             {productGroups.map((group, idx) => {
@@ -248,9 +227,9 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
                       <span className="seg-cat-card__icon" aria-hidden="true">
                         <Icon size={20} strokeWidth={2} />
                       </span>
-                      <h3>{group.label}</h3>
+                      <h3>{bindViCompounds(group.label)}</h3>
                     </div>
-                    <p>{group.text}</p>
+                    <p>{bindViCompounds(group.text)}</p>
                   </div>
                   <span className="seg-cat-card__cta">
                     Xem danh mục <ArrowRight size={15} />
@@ -266,7 +245,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
       <section className="seg-band seg-band--warm">
         <div className="seg-shell">
           <div className="seg-head">
-            <h2 className="seg-title">{config.stepsHeading}</h2>
+            <h2 className="seg-title">{bindViCompounds(config.stepsHeading)}</h2>
           </div>
           <ol className="seg-steps">
             {config.steps.map((step, index) => (
@@ -284,8 +263,8 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         <section className="seg-band">
           <div className="seg-shell">
             <div className="seg-head">
-              <h2 className="seg-title">{config.customers.heading}</h2>
-              <p className="seg-desc">{config.customers.intro}</p>
+              <h2 className="seg-title">{bindViCompounds(config.customers.heading)}</h2>
+              <p className="seg-desc">{bindViCompounds(config.customers.intro)}</p>
             </div>
             <ul className="seg-audience-grid">
               {config.customers.names.map((name, idx) => (
@@ -293,7 +272,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
                   <span className="seg-audience-card__icon" aria-hidden="true">
                     <PackageCheck size={18} strokeWidth={2} />
                   </span>
-                  <span>{name}</span>
+                  <span>{bindViCompounds(name)}</span>
                 </li>
               ))}
             </ul>
@@ -305,7 +284,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
       <section className={`seg-band ${config.customers ? "seg-band--tint" : ""}`}>
         <div className="seg-shell">
           <div className="seg-head">
-            <h2 className="seg-title">{config.areasHeading}</h2>
+            <h2 className="seg-title">{bindViCompounds(config.areasHeading)}</h2>
             <p className="seg-desc">{bindViCompounds(config.areasIntro)}</p>
           </div>
           <div className="seg-areas-panel">
@@ -315,7 +294,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
                   <Link href={area.href} className="seg-area-tile">
                     <span className="seg-area-tile__left">
                       <MapPin size={15} aria-hidden="true" />
-                      <span>{area.label}</span>
+                      <span>{bindViCompounds(area.label)}</span>
                     </span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
@@ -336,7 +315,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
             {config.faqs.map((faq, idx) => (
               <details key={faq.question} className="seg-faq-item" open={idx === 0}>
                 <summary>
-                  <span>{faq.question}</span>
+                  <span>{bindViCompounds(faq.question)}</span>
                   <span className="seg-faq-item__chev" aria-hidden="true">
                     <ChevronDown size={16} strokeWidth={2.4} />
                   </span>
@@ -384,7 +363,7 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
               {config.relatedLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="seg-related-card">
-                    <span>{link.label}</span>
+                    <span>{bindViCompounds(link.label)}</span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </li>

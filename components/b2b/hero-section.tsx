@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { trackMetaLead } from "@/components/meta-pixel";
 import { ScrollReveal } from "@/components/b2b/scroll-reveal";
+import { bindViCompounds } from "@/lib/vi-typography";
 
 const ThreeBackground = dynamic(
   () => import("@/components/b2b/three-background").then((mod) => mod.ThreeBackground),
@@ -201,17 +202,20 @@ const texts = {
     certText: "Đạt chứng nhận ISO 22000 & HACCP",
     title: (
       <>
-        Nhà cung cấp thực phẩm{" "}
+        {bindViCompounds("Nhà cung cấp thực phẩm")}{" "}
         <br className="tps1-br-md" />
-        cho <span className="b2b-hero__highlight">bếp ăn công nghiệp,</span>{" "}
+        cho <span className="b2b-hero__highlight">{bindViCompounds("bếp ăn công nghiệp,")}</span>{" "}
         <br className="tps1-br-md" />
-        <span className="b2b-hero__highlight">trường học</span> tại Đồng Nai
+        <span className="b2b-hero__highlight">{bindViCompounds("trường học")}</span>{" "}
+        {bindViCompounds("tại Đồng Nai")}
       </>
     ),
     slogan: "Gửi trọn an tâm trong từng bữa ăn",
     sub: (
       <>
-        TPS1 cung cấp hơn 5.000 mặt hàng thực phẩm cho bếp ăn công nghiệp, trường học, bệnh viện và nhà hàng tại Đồng Nai, Bình Dương, TP.HCM và Bà Rịa – Vũng Tàu. Rau củ, thịt cá tươi sống, hàng đông lạnh, đồ khô, gia vị đều đặt được từ một đầu mối, có chứng từ nguồn gốc đầy đủ và giao tận bếp đúng lịch.
+        {bindViCompounds(
+          "TPS1 cung cấp hơn 5.000 mặt hàng thực phẩm cho bếp ăn công nghiệp, trường học, bệnh viện và nhà hàng tại Đồng Nai, Bình Dương, TP.HCM và Bà Rịa – Vũng Tàu. Rau củ, thịt cá tươi sống, hàng đông lạnh, đồ khô, gia vị đều đặt được từ một đầu mối, có chứng từ nguồn gốc đầy đủ và giao tận bếp đúng lịch.",
+        )}
       </>
     ),
     formRibbon: "XÁC NHẬN TRONG 2 GIỜ LÀM VIỆC",

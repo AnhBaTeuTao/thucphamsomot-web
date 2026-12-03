@@ -8,6 +8,7 @@ import { SKU_GROUPS } from "@/lib/sku-catalog";
 import { useSmoothTilt } from "@/components/b2b/use-smooth-tilt";
 import { ScrollReveal } from "@/components/b2b/scroll-reveal";
 import { CategoryLink } from "@/components/b2b/category-link";
+import { bindViCompounds } from "@/lib/vi-typography";
 
 const imageMap: Record<string, string> = {
   "rau-cu-qua": "/images/categories/rau-cu-qua.png",
@@ -322,8 +323,8 @@ export function B2BCatalog({ locale = "vi" }: { locale?: "vi" | "en" }) {
         {/* Dải truy cập nhanh đầy đủ 10 nhóm nguồn hàng TPS1 kèm ảnh tròn WebP 40x40 */}
         <ScrollReveal className="b2b-catalog-quick">
           <div className="b2b-catalog-quick__head">
-            <p className="b2b-catalog-quick__heading">{t.quickHeading}</p>
-            <span className="b2b-catalog-quick__count">{t.quickCountLabel}</span>
+            <p className="b2b-catalog-quick__heading">{bindViCompounds(t.quickHeading)}</p>
+            <span className="b2b-catalog-quick__count">{bindViCompounds(t.quickCountLabel)}</span>
           </div>
           <div className="b2b-catalog-quick__grid">
             {SKU_GROUPS.map((group) => {
@@ -334,7 +335,7 @@ export function B2BCatalog({ locale = "vi" }: { locale?: "vi" | "en" }) {
                     ? `/danh-muc/${group.slug}`
                     : `/san-pham?category=${group.slug}#danh-muc`;
               const thumbSrc = quickThumbMap[group.slug] || "/images/intro/medal-produce.webp";
-              const groupLabel = locale === "en" ? group.labelEn : group.label;
+              const groupLabel = locale === "en" ? group.labelEn : bindViCompounds(group.label);
 
               return (
                 <div key={group.slug}>

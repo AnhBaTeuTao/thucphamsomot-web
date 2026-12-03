@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "@/components/b2b/scroll-reveal";
 import { ProcessDeliveryTruck } from "@/components/b2b/process-delivery-truck";
+import { bindViCompounds } from "@/lib/vi-typography";
 
 const industryHighlights = [
   {
@@ -434,11 +435,11 @@ export function ColdChainDispatchSection({ locale = "vi" }: { locale?: "vi" | "e
               </>
             ) : (
               <>
-                Cung cấp thực phẩm tại{" "}
+                {bindViCompounds("Cung cấp thực phẩm tại")}{" "}
                 <br className="tps1-br-md" />
-                Đồng Nai, Bình Dương,{" "}
+                {bindViCompounds("Đồng Nai, Bình Dương,")}{" "}
                 <br className="tps1-br-md" />
-                TP.HCM và Bà Rịa – Vũng Tàu
+                {bindViCompounds("TP.HCM và Bà Rịa – Vũng Tàu")}
               </>
             )}
           </h2>
@@ -451,9 +452,9 @@ export function ColdChainDispatchSection({ locale = "vi" }: { locale?: "vi" | "e
               </>
             ) : (
               <>
-                Các tuyến giao cố định phủ Đồng Nai (gồm cả khu vực Bình Phước cũ),{" "}
+                {bindViCompounds("Các tuyến giao cố định phủ Đồng Nai (gồm cả khu vực Bình Phước cũ),")}{" "}
                 <br className="tps1-br-lg" />
-                TP.HCM, Bình Dương và Bà Rịa - Vũng Tàu, đưa hàng đến đúng khung giờ mỗi gian bếp cần.
+                {bindViCompounds("TP.HCM, Bình Dương và Bà Rịa - Vũng Tàu, đưa hàng đến đúng khung giờ mỗi gian bếp cần.")}
               </>
             )}
           </p>
@@ -468,25 +469,25 @@ export function ColdChainDispatchSection({ locale = "vi" }: { locale?: "vi" | "e
                 <span className="tps1-pearl-panel__icon" aria-hidden="true">
                   <Truck size={20} />
                 </span>
-                <h3>{isEn ? "Dong Nai" : "Đồng Nai"}</h3>
+                <h3>{isEn ? "Dong Nai" : bindViCompounds("Đồng Nai")}</h3>
               </div>
               <p className="tps1-pearl-panel__sub">
                 <MapPin size={14} aria-hidden="true" />
-                <span>{isEn ? "Including former Binh Phuoc area" : "Gồm cả khu vực Bình Phước cũ"}</span>
+                <span>{isEn ? "Including former Binh Phuoc area" : bindViCompounds("Gồm cả khu vực Bình Phước cũ")}</span>
               </p>
             </div>
 
             <div className="tps1-pearl-panel__dongnai-grid">
               <Link href={dnBannerHref} className="tps1-route-banner">
                 <span className="tps1-route-banner__dot" aria-hidden="true" />
-                <span className="tps1-route-banner__label">{dnBannerLabel}</span>
+                <span className="tps1-route-banner__label">{isEn ? dnBannerLabel : bindViCompounds(dnBannerLabel)}</span>
                 <ArrowRight size={17} className="tps1-route-banner__arrow" aria-hidden="true" />
               </Link>
 
               {dnRoutes.map((area) => (
                 <Link key={area.href + area.label} href={area.href} className="tps1-route-cell">
                   <span className="tps1-route-cell__dot" aria-hidden="true" />
-                  <span className="tps1-route-cell__label">{area.label}</span>
+                  <span className="tps1-route-cell__label">{isEn ? area.label : bindViCompounds(area.label)}</span>
                   <ArrowRight size={15} className="tps1-route-cell__arrow" aria-hidden="true" />
                 </Link>
               ))}
@@ -507,7 +508,7 @@ export function ColdChainDispatchSection({ locale = "vi" }: { locale?: "vi" | "e
                 <span>
                   {isEn
                     ? "Including former Binh Duong & Ba Ria - Vung Tau"
-                    : "Gồm Bình Dương và Bà Rịa - Vũng Tàu cũ"}
+                    : bindViCompounds("Gồm Bình Dương và Bà Rịa - Vũng Tàu cũ")}
                 </span>
               </p>
             </div>
@@ -516,7 +517,7 @@ export function ColdChainDispatchSection({ locale = "vi" }: { locale?: "vi" | "e
               {hRoutes.map((area) => (
                 <Link key={area.href + area.label} href={area.href} className="tps1-route-major">
                   <span className="tps1-route-major__dot" aria-hidden="true" />
-                  <span className="tps1-route-major__label">{area.label}</span>
+                  <span className="tps1-route-major__label">{isEn ? area.label : bindViCompounds(area.label)}</span>
                   <ArrowRight size={17} className="tps1-route-major__arrow" aria-hidden="true" />
                 </Link>
               ))}
@@ -751,21 +752,25 @@ export function FinalCtaBandSection({ locale = "vi" }: { locale?: "vi" | "en" })
               {isEn ? "Ready to partner" : "Sẵn sàng hợp tác"}
             </div>
             <h2 className="section-title-light b2b-cta-title">
-              {isEn ? "Send your food purchasing list to TPS1" : "Gửi danh sách thực phẩm cần mua cho TPS1"}
+              {isEn ? "Send your food purchasing list to TPS1" : bindViCompounds("Gửi danh sách thực phẩm cần mua cho TPS1")}
             </h2>
             <p className="b2b-cta-band__desc">
               {isEn
                 ? "Send your required item list — TPS1 confirms within 2 working hours and delivers a detailed quotation within 24 hours. Review your quote with no obligation before placing an order."
-                : "Gửi danh sách hàng cần mua, TPS1 xác nhận trong 2 giờ làm việc và gửi báo giá trong vòng 24 giờ. Khách hàng có thể xem báo giá trước khi quyết định đặt hàng."}
+                : bindViCompounds(
+                    "Gửi danh sách hàng cần mua, TPS1 xác nhận trong 2 giờ làm việc và gửi báo giá trong vòng 24 giờ. Khách hàng có thể xem báo giá trước khi quyết định đặt hàng.",
+                  )}
             </p>
             <div className="b2b-cta-band__actions">
               <Link href={isEn ? "/en/bao-gia" : "/bao-gia"} className="btn-hero-primary">
-                <span>{isEn ? "Send quote request" : "Gửi yêu cầu báo giá"}</span>
+                <span>{isEn ? "Send quote request" : bindViCompounds("Gửi yêu cầu báo giá")}</span>
                 <ArrowRight size={18} />
               </Link>
               <Link href="/ho-so-nang-luc" className="btn-hero-secondary">
                 <span>
-                  {isEn ? "View company profile & food safety certificates" : "Xem hồ sơ năng lực & chứng nhận ATTP"}
+                  {isEn
+                    ? "View company profile & food safety certificates"
+                    : bindViCompounds("Xem hồ sơ năng lực & chứng nhận ATTP")}
                 </span>
               </Link>
             </div>

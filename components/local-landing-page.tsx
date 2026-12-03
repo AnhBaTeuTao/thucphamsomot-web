@@ -17,26 +17,11 @@ import { brandAssets } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 import { QuoteAddButton } from "@/components/quote-add-button";
 import { FaqJsonLd } from "@/components/faq-json-ld";
+import { bindViCompounds } from "@/lib/vi-typography";
 
 type LocalLandingPageProps = {
   config: LocalLandingPageConfig;
 };
-
-function bindViCompounds(text: string): string {
-  return text
-    .replace(/Đồng Nai/g, "Đồng\u00A0Nai")
-    .replace(/Biên Hòa/g, "Biên\u00A0Hòa")
-    .replace(/Bình Dương/g, "Bình\u00A0Dương")
-    .replace(/Bình Phước/g, "Bình\u00A0Phước")
-    .replace(/Bà Rịa/g, "Bà\u00A0Rịa")
-    .replace(/Vũng Tàu/g, "Vũng\u00A0Tàu")
-    .replace(/Long Thành/g, "Long\u00A0Thành")
-    .replace(/Nhơn Trạch/g, "Nhơn\u00A0Trạch")
-    .replace(/Trảng Bom/g, "Trảng\u00A0Bom")
-    .replace(/Vĩnh Cửu/g, "Vĩnh\u00A0Cửu")
-    .replace(/đúng hẹn/g, "đúng\u00A0hẹn")
-    .replace(/đã hẹn/g, "đã\u00A0hẹn");
-}
 
 const regionHeroImages: Record<string, string> = {
   "Đồng Nai": brandAssets.warehouseWide,
@@ -156,7 +141,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                           {section.items.map((item) => (
                             <li key={item}>
                               <CheckCircle2 size={16} strokeWidth={2.2} aria-hidden="true" />
-                              <span>{item}</span>
+                              <span>{bindViCompounds(item)}</span>
                             </li>
                           ))}
                         </ul>
@@ -190,7 +175,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                       {section.items.map((item) => (
                         <li key={item}>
                           <CheckCircle2 size={16} strokeWidth={2.2} aria-hidden="true" />
-                          <span>{item}</span>
+                          <span>{bindViCompounds(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -213,7 +198,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
               {config.faqs.map((faq, idx) => (
                 <details key={faq.question} className="seg-faq-item" open={idx === 0}>
                   <summary>
-                    <span>{faq.question}</span>
+                    <span>{bindViCompounds(faq.question)}</span>
                     <span className="seg-faq-item__chev" aria-hidden="true">
                       <ChevronDown size={16} strokeWidth={2.4} />
                     </span>
@@ -240,7 +225,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
               {config.relatedLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="seg-related-card">
-                    <span>{item.label}</span>
+                    <span>{bindViCompounds(item.label)}</span>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 700, color: "#0e7a4a", whiteSpace: "nowrap" }}>
                       Xem trang <ArrowRight size={14} aria-hidden="true" />
                     </span>

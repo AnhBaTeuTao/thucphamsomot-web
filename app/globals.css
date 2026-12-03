@@ -22125,3 +22125,114 @@ h4,
     width: 100%;
   }
 }
+
+/* ============================================================================
+   26. GLOBAL MOBILE TYPOGRAPHY, LINE-WRAP BALANCE & TOUCH POLISH
+   ============================================================================ */
+@media (max-width: 768px) {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  .seg-title,
+  .seg-hero__title {
+    text-wrap: balance !important;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@media (hover: none) {
+  .tps1-route-major:hover,
+  .tps1-route-cell:hover,
+  .tps1-route-banner:hover,
+  .tps1-route-major:hover .tps1-route-major__arrow,
+  .tps1-route-cell:hover .tps1-route-cell__arrow,
+  .tps1-route-banner:hover .tps1-route-banner__arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Homepage Hero H1 */
+  .b2b-hero__title {
+    font-size: clamp(27px, 7.6vw, 31px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Quick-Access 10-Category Pills (Balanced 2-col height, zero 3-line cramp) */
+  .b2b-catalog-quick__grid {
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .b2b-catalog-quick__grid > div {
+    display: flex;
+  }
+
+  .b2b-catalog-quick__item {
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    padding: 8px 10px 8px 8px;
+    gap: 7px;
+    border-radius: 16px;
+    align-items: center;
+  }
+
+  .b2b-catalog-quick__thumb {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .b2b-catalog-quick__label {
+    font-size: 13px;
+    line-height: 1.24;
+  }
+
+  .b2b-catalog-quick__arrow {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* Service Areas */
+  .tps1-areas-luxury__title {
+    font-size: clamp(24px, 6.8vw, 29px);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .tps1-pearl-panel__sub {
+    font-size: 13.5px;
+  }
+
+  /* Final CTA Band */
+  .tps1-horizon-stage .b2b-cta-title {
+    font-size: clamp(24px, 6.8vw, 29px);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .b2b-cta-band__actions .btn-hero-secondary {
+    font-size: 14px;
+    line-height: 1.35;
+    text-wrap: balance;
+    padding-inline: 16px;
+  }
+
+  /* Segment & Local Landing Pages */
+  .seg-title {
+    font-size: clamp(23px, 6.2vw, 27px);
+    line-height: 1.22;
+    text-wrap: balance !important;
+  }
+}

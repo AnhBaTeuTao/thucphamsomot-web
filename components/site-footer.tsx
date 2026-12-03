@@ -6,6 +6,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { siteConfig, type Locale } from "@/lib/site";
 import { brandAssets, customerHighlights } from "@/lib/brand";
+import { bindViCompounds } from "@/lib/vi-typography";
 
 const footerText = {
   vi: {
@@ -107,7 +108,7 @@ export function SiteFooter() {
             </li>
             <li>
               <MapPin size={14} />
-              <span>{text.address}</span>
+              <span>{locale === "vi" ? bindViCompounds(text.address) : text.address}</span>
             </li>
             <li>
               <ArrowUpRight size={14} />
