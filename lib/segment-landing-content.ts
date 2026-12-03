@@ -131,6 +131,11 @@ export const segmentLandingPages = {
         heading: "Giữ thực đơn ổn định khi giá chợ lên xuống",
         body:
           "Tiền ăn của học sinh được tính theo định mức, không thể đổi theo giá chợ từng tuần. Khi giá hoặc mùa vụ thay đổi, TPS1 báo trước cho nhà trường và đề xuất nguyên liệu thay thế tương đương, để bếp giữ được thực đơn mà không vượt định mức.",
+        items: [
+          "Báo trước khi giá hoặc mùa vụ có biến động",
+          "Đề xuất nguyên liệu thay thế tương đương theo định mức",
+          "Ổn định thực đơn tuần cho bếp bán trú",
+        ],
       },
     ],
     productsHeading: "Nhóm thực phẩm cho thực đơn bán trú",
@@ -220,6 +225,11 @@ export const segmentLandingPages = {
         heading: "Giữ chi phí mỗi suất ăn trong định mức",
         body:
           "Với bếp công nghiệp, hàng đồng đều quy cách thì dễ chia khẩu phần và ít hao hụt. TPS1 chọn hàng theo quy cách bếp đã thống nhất, báo trước khi giá thịt, rau củ có dấu hiệu tăng và đề xuất nguyên liệu thay thế để thực đơn vẫn đa dạng mà không đội chi phí.",
+        items: [
+          "Đồng đều quy cách, giảm hao hụt khi chia suất",
+          "Cảnh báo sớm biến động giá thịt cá, rau củ",
+          "Gợi ý phương án thay thế giữ vững ngân sách ca ăn",
+        ],
       },
       {
         heading: "Chứng từ rõ ràng cho phòng mua hàng và kế toán",
@@ -328,14 +338,24 @@ export const segmentLandingPages = {
         ],
       },
       {
-        heading: "Đặt hàng định kỳ, theo dõi đơn trên Cổng đối tác",
+        heading: "Đặt hàng định kỳ, theo dõi đơn trực tuyến",
         body:
-          "Đơn vị lấy hàng thường xuyên được cấp tài khoản trên Cổng đối tác của TPS1 để đặt hàng, xem lại đơn và lịch sử mua hàng, không phải gọi điện đọc danh sách mỗi ngày. Lịch giao được thống nhất theo giờ bếp nhận hàng.",
+          "Đơn vị lấy hàng thường xuyên được cấp tài khoản đặt hàng trực tuyến của TPS1 để đặt hàng, xem lại đơn và lịch sử mua hàng, không phải gọi điện đọc danh sách mỗi ngày. Lịch giao được thống nhất theo giờ bếp nhận hàng.",
+        items: [
+          "Tài khoản đặt hàng nhanh theo danh mục quen thuộc",
+          "Tra cứu lịch sử đơn hàng và đối chiếu công nợ rõ ràng",
+          "Chốt lịch giao cố định theo khung giờ của bếp",
+        ],
       },
       {
         heading: "An toàn thực phẩm có chứng nhận",
         body:
           "Quy trình của TPS1 đạt chứng nhận ISO 22000 và HACCP, có bảo hiểm trách nhiệm sản phẩm 5 tỷ đồng. Bếp kiểm tra và ký nhận ngay khi hàng đến; hàng sai quy cách được xử lý trong ngày.",
+        items: [
+          "Quy trình đạt chuẩn ISO 22000 và HACCP",
+          "Bảo hiểm trách nhiệm sản phẩm 5 tỷ đồng",
+          "Bếp kiểm nhận tại chỗ, đổi xử lý trong ngày nếu sai quy cách",
+        ],
       },
     ],
     productsHeading: "Nhóm thực phẩm cho bếp ăn cơ quan",

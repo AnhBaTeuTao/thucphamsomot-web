@@ -20804,3 +20804,940 @@ h4,
 
 
 
+
+/* ============================================================================
+   25. FLAGSHIP SEGMENT & LOCAL LANDING PAGE SYSTEM (.seg-*)
+   Đồng bộ 100% cho /cung-cap-thuc-pham-cho-* và /cung-cap-thuc-pham-*
+   ============================================================================ */
+.seg-page {
+  background: #ffffff;
+  color: #0e241b;
+  overflow-x: clip;
+}
+
+.seg-band {
+  padding: 56px 0;
+  background: #ffffff;
+}
+
+.seg-band--tint {
+  background: #f4f8f5;
+  border-top: 1px solid #e4efe8;
+  border-bottom: 1px solid #e4efe8;
+}
+
+.seg-band--hero {
+  padding: 24px 0 40px;
+  background: linear-gradient(180deg, #f4f8f5 0%, #ffffff 100%);
+}
+
+.seg-band--compact {
+  padding: 44px 0 56px;
+}
+
+.seg-shell {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Flagship Section Header */
+.seg-head {
+  margin-bottom: 28px;
+  max-width: 860px;
+}
+
+.seg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0f6f4b;
+  margin-bottom: 10px;
+}
+
+.seg-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #0f6f4b;
+}
+
+.seg-title {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #0b241a;
+  text-wrap: wrap !important;
+}
+
+.seg-desc {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #425b50;
+}
+
+/* 1. Framed Editorial Hero */
+.seg-hero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  padding: 48px 52px;
+  background: #08271b;
+  box-shadow: 0 22px 48px -20px rgba(6, 34, 22, 0.34);
+}
+
+.seg-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.seg-hero__bg img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.seg-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    102deg,
+    rgba(6, 30, 20, 0.95) 0%,
+    rgba(9, 44, 29, 0.88) 48%,
+    rgba(9, 44, 29, 0.62) 78%,
+    rgba(9, 44, 29, 0.44) 100%
+  );
+}
+
+.seg-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  color: #ffffff;
+}
+
+.seg-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(236, 253, 245, 0.82);
+  margin-bottom: 14px;
+}
+
+.seg-breadcrumb a {
+  color: rgba(236, 253, 245, 0.92);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.seg-breadcrumb a:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.seg-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(167, 243, 208, 0.34);
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.seg-hero__title {
+  margin: 0;
+  font-size: clamp(28px, 3.3vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-wrap: wrap !important;
+}
+
+.seg-hero__desc {
+  margin: 16px 0 0;
+  max-width: 620px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(240, 253, 244, 0.9);
+}
+
+.seg-hero__actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.seg-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: #149663;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px -8px rgba(4, 34, 21, 0.5);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.seg-btn-primary:hover {
+  background: #17aa70;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(4, 34, 21, 0.58);
+}
+
+.seg-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0b2c1f;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.seg-btn-glass:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* 2. Trust Metric Strip (4-col segment / 3-col local, equal stretched height) */
+.seg-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  align-items: stretch;
+}
+
+.seg-trust-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.seg-trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  box-shadow: 0 6px 18px -10px rgba(10, 44, 30, 0.12);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.seg-trust-card:hover {
+  border-color: #9bcbb2;
+  box-shadow: 0 12px 26px -12px rgba(10, 44, 30, 0.18);
+}
+
+.seg-trust-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eaf6ef;
+  color: #0f6f4b;
+  border: 1px solid #d2eadc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seg-trust-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.seg-trust-card__body strong {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0b241a;
+}
+
+.seg-trust-card__body span {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4b6559;
+}
+
+/* 3. Audience Grid (Exact 4x1 Desktop, 2x2 Tablet — ZERO 3+1 orphan!) */
+.seg-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.seg-audience-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  color: #0e2c20;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.seg-audience-card:hover {
+  border-color: #0f6f4b;
+  background: #f7fcf9;
+}
+
+.seg-audience-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eaf6ef;
+  color: #0f6f4b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 4. Core Value Pillars (Symmetric 3-col for Segment; Split+2-col for Local) */
+.seg-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.seg-pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  border-top: 3px solid #0f6f4b;
+  box-shadow: 0 8px 24px -14px rgba(10, 44, 30, 0.14);
+}
+
+.seg-pillar-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.seg-pillar-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eaf6ef;
+  color: #0f6f4b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seg-pillar-card__num {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f6f4b;
+  background: #eef8f2;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.seg-pillar-card h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: #0b241a;
+}
+
+.seg-pillar-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #425b50;
+}
+
+.seg-pillar-card__list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #e6f0ea;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: auto;
+}
+
+.seg-pillar-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #1c3a2d;
+  font-weight: 600;
+}
+
+.seg-pillar-card__list li svg {
+  color: #0f6f4b;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Local Landing Page Featured Photo Split + 2-Col Row */
+.seg-local-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.seg-local-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  padding: 32px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  box-shadow: 0 10px 28px -16px rgba(10, 44, 30, 0.14);
+  align-items: stretch;
+}
+
+.seg-local-featured__media {
+  position: relative;
+  min-height: 290px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eaf4ee;
+}
+
+/* 5. Food Categories Grid (EXACT 3x2 for 6 items — ZERO 5+1 orphan!) */
+.seg-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.seg-cat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.seg-cat-card:hover {
+  border-color: #0f6f4b;
+  box-shadow: 0 14px 28px -14px rgba(10, 44, 30, 0.18);
+}
+
+.seg-cat-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.seg-cat-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eaf6ef;
+  color: #0f6f4b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seg-cat-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0b241a;
+}
+
+.seg-cat-card p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #466055;
+}
+
+.seg-cat-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f6f4b;
+  margin-top: auto;
+}
+
+/* 6. 3-Step Horizontal Architectural Stepper */
+.seg-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.seg-steps::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  border-top: 2px dashed #b9dbc8;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.seg-step-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+}
+
+.seg-step-card__badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #0f6f4b;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 18px -6px rgba(15, 111, 75, 0.45);
+}
+
+.seg-step-card__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0b241a;
+}
+
+.seg-step-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #466055;
+}
+
+/* 7. Delivery Coverage Matrix (Exact 5x2 Desktop, 2x5 Mobile — ZERO 8+2!) */
+.seg-areas-panel {
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  padding: 24px;
+  box-shadow: 0 8px 24px -16px rgba(10, 44, 30, 0.12);
+}
+
+.seg-areas-hub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e6f0ea;
+  font-size: 14px;
+  color: #314b3f;
+}
+
+.seg-areas-hub__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #0f6f4b;
+}
+
+.seg-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.seg-area-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f6faf7;
+  border: 1px solid #e0ede6;
+  color: #0e2c20;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.seg-area-tile:hover {
+  border-color: #0f6f4b;
+  background: #eaf6ef;
+  color: #0f6f4b;
+}
+
+.seg-area-tile__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.seg-area-tile__left svg {
+  color: #0f6f4b;
+  flex-shrink: 0;
+}
+
+/* 8. Custom Studio FAQ Split (ZERO raw browser triangles!) */
+.seg-faq-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.seg-faq-aside {
+  position: sticky;
+  top: 104px;
+}
+
+.seg-faq-helper {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f4f8f5;
+  border: 1px solid #dce9e1;
+}
+
+.seg-faq-helper strong {
+  display: block;
+  font-size: 14.5px;
+  color: #0b241a;
+  margin-bottom: 6px;
+}
+
+.seg-faq-helper p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #466055;
+}
+
+.seg-faq-helper a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f6f4b;
+  text-decoration: none;
+}
+
+.seg-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seg-faq-item {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  overflow: hidden;
+  transition: border-color 180ms ease;
+}
+
+.seg-faq-item[open] {
+  border-color: #0f6f4b;
+  box-shadow: 0 10px 24px -16px rgba(15, 111, 75, 0.22);
+}
+
+.seg-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #0b241a;
+  cursor: pointer;
+  user-select: none;
+}
+
+.seg-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.seg-faq-item__chev {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #eaf6ef;
+  color: #0f6f4b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 200ms ease, background 180ms ease, color 180ms ease;
+}
+
+.seg-faq-item[open] .seg-faq-item__chev {
+  transform: rotate(180deg);
+  background: #0f6f4b;
+  color: #ffffff;
+}
+
+.seg-faq-item__ans {
+  padding: 0 22px 20px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #425b50;
+  margin: 0;
+}
+
+/* 9. Balanced Split Bottom CTA Banner (ZERO empty right void!) */
+.seg-cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 44px;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #093524 0%, #0f5136 56%, #146a47 100%);
+  color: #ffffff;
+  box-shadow: 0 22px 46px -22px rgba(7, 36, 24, 0.48);
+}
+
+.seg-cta-banner__copy {
+  max-width: 560px;
+}
+
+.seg-cta-banner__copy h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 800;
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.seg-cta-banner__copy p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(236, 253, 245, 0.88);
+}
+
+.seg-cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 10. Related Links (Uniform Equal-Height Row — ZERO 4+1 orphan!) */
+.seg-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.seg-related-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dce9e1;
+  color: #0e2c20;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.seg-related-card:hover {
+  border-color: #0f6f4b;
+  background: #f5fbf7;
+  color: #0f6f4b;
+}
+
+.seg-related-card svg {
+  color: #0f6f4b;
+  flex-shrink: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .seg-trust-grid,
+  .seg-audience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seg-pillars-grid,
+  .seg-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seg-areas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .seg-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .seg-faq-aside {
+    position: static;
+  }
+  .seg-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+  }
+  .seg-cta-banner__actions {
+    justify-content: flex-start;
+  }
+  .seg-local-featured {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .seg-band {
+    padding: 40px 0;
+  }
+  .seg-band--hero {
+    padding: 16px 0 32px;
+  }
+  .seg-shell {
+    padding: 0 16px;
+  }
+  .seg-hero {
+    padding: 28px 20px;
+    min-height: 360px;
+    border-radius: 18px;
+  }
+  .seg-hero__pill {
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    padding: 5px 11px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .seg-trust-grid,
+  .seg-trust-grid--3,
+  .seg-audience-grid,
+  .seg-pillars-grid,
+  .seg-cat-grid,
+  .seg-steps,
+  .seg-local-bento {
+    grid-template-columns: 1fr;
+  }
+  .seg-steps::before {
+    display: none;
+  }
+  .seg-areas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seg-hero__actions .seg-btn-primary,
+  .seg-hero__actions .seg-btn-glass,
+  .seg-cta-banner__actions .seg-btn-primary,
+  .seg-cta-banner__actions .seg-btn-glass {
+    width: 100%;
+  }
+}
