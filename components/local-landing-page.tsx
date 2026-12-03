@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Clock,
   HeartHandshake,
-  MessageCircle,
   PackageCheck,
   Phone,
   Truck,
@@ -77,11 +76,6 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
             </div>
             <div className="seg-hero__scrim" />
             <div className="seg-hero__content">
-              <nav className="seg-breadcrumb" aria-label="Breadcrumb">
-                <Link href="/">Trang chủ</Link>
-                <span aria-hidden="true">/</span>
-                <span>Khu vực {config.eyebrow}</span>
-              </nav>
               <div>
                 <span className="seg-hero__pill">{config.eyebrow}</span>
               </div>
@@ -117,7 +111,7 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                 <Award size={22} strokeWidth={2} />
               </div>
               <div className="seg-trust-card__body">
-                <strong>Đạt chuẩn ISO 22000 &amp; HACCP</strong>
+                <strong>Đạt chuẩn ISO 22000 và HACCP</strong>
                 <span>Kiểm soát chất lượng từ khâu nhập hàng đến khi giao.</span>
               </div>
             </div>
@@ -137,11 +131,6 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
       {/* 2. Featured Photo Split + Symmetric 2-Col Value Pillars */}
       <section className="seg-band seg-band--tint">
         <div className="seg-shell">
-          <div className="seg-head">
-            <div className="seg-eyebrow">Năng lực cung ứng tại {config.eyebrow}</div>
-            <h2 className="seg-title">Giao hàng ổn định, rõ nguồn gốc và hỗ trợ chứng từ đầy đủ</h2>
-          </div>
-
           <div className="seg-local-bento">
             {config.sections.map((section, idx) => {
               const Icon = localSectionIcons[idx % localSectionIcons.length];
@@ -176,14 +165,11 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
                     <div className="seg-local-featured__media">
                       <Image
                         src={brandAssets.team}
-                        alt={`Đội ngũ TPS1 phục vụ tại ${config.eyebrow}`}
+                        alt="Thấu hiểu khách hàng"
                         fill
                         sizes="(max-width: 1024px) 100vw, 480px"
                         style={{ objectFit: "cover" }}
                       />
-                      <span className="seg-local-featured__caption">
-                        Kho lạnh &amp; đội ngũ TPS1 · {config.eyebrow}
-                      </span>
                     </div>
                   </article>
                 );
@@ -216,92 +202,55 @@ export function LocalLandingPage({ config }: LocalLandingPageProps) {
         </div>
       </section>
 
-      {/* 3. Custom Studio FAQ Split */}
+      {/* 3. Custom Studio FAQ */}
       {config.faqs && config.faqs.length > 0 && (
         <section className="seg-band">
           <div className="seg-shell">
-            <div className="seg-faq-layout">
-              <div className="seg-faq-aside">
-                <div className="seg-eyebrow">Hỏi đáp khu vực</div>
-                <h2 className="seg-title">Câu hỏi thường gặp</h2>
-                <p className="seg-desc">
-                  Giải đáp nhanh về lịch giao, quy cách hàng hóa và báo giá sỉ tại {bindViCompounds(config.eyebrow)}.
-                </p>
-                <div className="seg-faq-helper">
-                  <strong>Cần báo giá nhanh theo danh mục bếp?</strong>
-                  <p>Gửi danh sách nguyên liệu qua Zalo hoặc Hotline, TPS1 xác nhận trong 2 giờ làm việc.</p>
-                  <a href={phoneHref}>
-                    <Phone size={15} /> Gọi ngay {siteConfig.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="seg-faq-list">
-                {config.faqs.map((faq, idx) => (
-                  <details key={faq.question} className="seg-faq-item" open={idx === 0}>
-                    <summary>
-                      <span>{faq.question}</span>
-                      <span className="seg-faq-item__chev" aria-hidden="true">
-                        <ChevronDown size={16} strokeWidth={2.4} />
-                      </span>
-                    </summary>
-                    <p className="seg-faq-item__ans">{bindViCompounds(faq.answer)}</p>
-                  </details>
-                ))}
-              </div>
+            <div className="seg-head">
+              <h2 className="seg-title">Câu hỏi thường gặp</h2>
+            </div>
+            <div className="seg-faq-list" style={{ maxWidth: 920 }}>
+              {config.faqs.map((faq, idx) => (
+                <details key={faq.question} className="seg-faq-item" open={idx === 0}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <span className="seg-faq-item__chev" aria-hidden="true">
+                      <ChevronDown size={16} strokeWidth={2.4} />
+                    </span>
+                  </summary>
+                  <p className="seg-faq-item__ans">{bindViCompounds(faq.answer)}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* 4. Split Bottom CTA + Uniform Related Links */}
-      <section className="seg-band seg-band--warm seg-band--compact">
-        <div className="seg-shell" style={{ display: "flex", flexDirection: "column", gap: 44 }}>
-          <div className="seg-cta-banner">
-            <div className="seg-cta-banner__copy">
-              <h2>Nhận báo giá sỉ tại {bindViCompounds(config.eyebrow)} trong 24 giờ</h2>
-              <p>Gửi danh sách thực phẩm cần mua qua form, Zalo hoặc gọi trực tiếp để được tư vấn quy cách và lịch giao phù hợp.</p>
+      {/* 4. Uniform Related Links */}
+      {config.relatedLinks.length > 0 && (
+        <section className="seg-band seg-band--warm seg-band--compact">
+          <div className="seg-shell">
+            <div className="seg-head" style={{ marginBottom: 18 }}>
+              <div className="seg-eyebrow">Trang liên quan</div>
+              <h2 className="seg-title" style={{ fontSize: "clamp(20px, 2vw, 24px)" }}>
+                Khu vực và ngành hàng liên quan
+              </h2>
             </div>
-            <div className="seg-cta-banner__actions">
-              <Link href="/bao-gia" className="seg-btn-primary">
-                Gửi yêu cầu báo giá <ArrowRight size={17} />
-              </Link>
-              <a
-                href={`https://zalo.me/${siteConfig.zalo}`}
-                className="seg-btn-glass"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={16} /> Nhắn Zalo
-              </a>
-              <a href={phoneHref} className="seg-btn-glass">
-                <Phone size={16} /> {siteConfig.phone}
-              </a>
-            </div>
+            <ul className="seg-related-grid">
+              {config.relatedLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="seg-related-card">
+                    <span>{item.label}</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 700, color: "#0e7a4a", whiteSpace: "nowrap" }}>
+                      Xem trang <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {config.relatedLinks.length > 0 && (
-            <div>
-              <div className="seg-head" style={{ marginBottom: 18 }}>
-                <div className="seg-eyebrow">Trang liên quan</div>
-                <h2 className="seg-title" style={{ fontSize: "clamp(20px, 2vw, 24px)" }}>
-                  Khu vực và ngành hàng liên quan
-                </h2>
-              </div>
-              <ul className="seg-related-grid">
-                {config.relatedLinks.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="seg-related-card">
-                      <span>{item.label}</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
     </main>
   );
 }

@@ -88,11 +88,6 @@ const audienceTones = ["emerald", "sky", "coral", "amber"] as const;
 const pillarIcons = [ClipboardCheck, Clock, ShieldCheck];
 const pillarTones = ["emerald", "orange", "sky"] as const;
 const categoryIcons = [Leaf, Beef, Fish, Snowflake, UtensilsCrossed, Sprout];
-const stepTitles = [
-  "Gửi danh mục & lịch bếp",
-  "Xác nhận & báo giá 24 giờ",
-  "Giao định kỳ đúng quy cách",
-];
 
 export function SegmentLandingPage({ config }: { config: SegmentLandingConfig }) {
   const phoneHref = `tel:${siteConfig.phone.replace(/\s+/g, "")}`;
@@ -180,11 +175,10 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         </div>
       </section>
 
-      {/* 2. Target Audience (Exact 4x1 Grid — ZERO 3+1 orphan) */}
+      {/* 2. Target Audience (Exact 4x1 Grid) */}
       <section className="seg-band">
         <div className="seg-shell">
           <div className="seg-head">
-            <div className="seg-eyebrow">Đối tượng phục vụ</div>
             <h2 className="seg-title">{config.targetsHeading}</h2>
           </div>
           <ul className="seg-audience-grid">
@@ -203,13 +197,9 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         </div>
       </section>
 
-      {/* 3. 3 Core Value Pillars (Symmetric 3-Column Editorial Grid — ZERO 50%-empty box) */}
+      {/* 3. 3 Core Value Pillars (Symmetric 3-Column Editorial Grid) */}
       <section className="seg-band seg-band--tint">
         <div className="seg-shell">
-          <div className="seg-head">
-            <div className="seg-eyebrow">Lợi thế vận hành</div>
-            <h2 className="seg-title">{bindViCompounds("Chuẩn hóa hồ sơ, lịch giao và kiểm soát chất lượng")}</h2>
-          </div>
           <div className="seg-pillars-grid">
             {config.sections.map((section, index) => {
               const Icon = pillarIcons[index % pillarIcons.length];
@@ -240,11 +230,10 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         </div>
       </section>
 
-      {/* 4. Food Categories (Exact 3x2 Grid for 6 items — ZERO 5+1 orphan) */}
+      {/* 4. Food Categories (Exact 3x2 Grid for 6 items) */}
       <section className="seg-band">
         <div className="seg-shell">
           <div className="seg-head">
-            <div className="seg-eyebrow">Danh mục cung ứng</div>
             <h2 className="seg-title">{config.productsHeading}</h2>
             <p className="seg-desc">{config.productsIntro}</p>
           </div>
@@ -277,15 +266,13 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
       <section className="seg-band seg-band--warm">
         <div className="seg-shell">
           <div className="seg-head">
-            <div className="seg-eyebrow">Quy trình hợp tác</div>
             <h2 className="seg-title">{config.stepsHeading}</h2>
           </div>
           <ol className="seg-steps">
             {config.steps.map((step, index) => (
               <li key={step} className="seg-step-card" data-step={index + 1}>
-                <span className="seg-step-card__badge">0{index + 1}</span>
-                <h3 className="seg-step-card__title">{stepTitles[index] ?? `Bước ${index + 1}`}</h3>
-                <p>{bindViCompounds(step)}</p>
+                <span className="seg-step-card__badge">{index + 1}</span>
+                <p style={{ color: "#152c22", fontWeight: 500 }}>{bindViCompounds(step)}</p>
               </li>
             ))}
           </ol>
@@ -297,7 +284,6 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         <section className="seg-band">
           <div className="seg-shell">
             <div className="seg-head">
-              <div className="seg-eyebrow">Đơn vị đồng hành</div>
               <h2 className="seg-title">{config.customers.heading}</h2>
               <p className="seg-desc">{config.customers.intro}</p>
             </div>
@@ -315,30 +301,14 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         </section>
       )}
 
-      {/* 6. Delivery Coverage (Exact 5x2 Matrix — ZERO 8+2 orphan) */}
+      {/* 6. Delivery Coverage (Exact 5x2 Matrix) */}
       <section className={`seg-band ${config.customers ? "seg-band--tint" : ""}`}>
         <div className="seg-shell">
           <div className="seg-head">
-            <div className="seg-eyebrow">Mạng lưới giao hàng</div>
             <h2 className="seg-title">{config.areasHeading}</h2>
             <p className="seg-desc">{bindViCompounds(config.areasIntro)}</p>
           </div>
           <div className="seg-areas-panel">
-            <div className="seg-areas-hub">
-              <div className="seg-areas-hub__left">
-                <span className="seg-areas-hub__icon" aria-hidden="true">
-                  <Truck size={18} strokeWidth={2.2} />
-                </span>
-                <div className="seg-areas-hub__copy">
-                  <span className="seg-areas-hub__tag">
-                    <span className="seg-areas-hub__dot" aria-hidden="true" />
-                    Kho trung tâm Tam Hiệp, Biên&nbsp;Hòa
-                  </span>
-                  <span className="seg-areas-hub__sub">Điều phối trực tiếp khu vực Đông Nam Bộ</span>
-                </div>
-              </div>
-              <span className="seg-areas-hub__sla">Xe lạnh chuyên dụng · Giao theo ca, ngày hoặc tuần</span>
-            </div>
             <ul className="seg-areas-grid">
               {serviceAreas.map((area) => (
                 <li key={area.href}>
@@ -356,38 +326,24 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
         </div>
       </section>
 
-      {/* 7. Custom Studio FAQ Split (ZERO raw browser triangles) */}
+      {/* 7. Custom Studio FAQ */}
       <section className={`seg-band ${config.customers ? "" : "seg-band--tint"}`}>
         <div className="seg-shell">
-          <div className="seg-faq-layout">
-            <div className="seg-faq-aside">
-              <div className="seg-eyebrow">Hỏi đáp B2B</div>
-              <h2 className="seg-title">Câu hỏi thường gặp</h2>
-              <p className="seg-desc">
-                Tổng hợp nhanh các thông tin về hồ sơ năng lực, hóa đơn VAT, đặt hàng trực tuyến và phạm vi giao hàng.
-              </p>
-              <div className="seg-faq-helper">
-                <strong>Cần tư vấn trực tiếp cho bếp ăn?</strong>
-                <p>Đội kinh doanh B2B hỗ trợ rà danh mục hàng và gửi báo giá chi tiết trong 24 giờ.</p>
-                <a href={phoneHref}>
-                  <Phone size={15} /> Gọi ngay {siteConfig.phone}
-                </a>
-              </div>
-            </div>
-
-            <div className="seg-faq-list">
-              {config.faqs.map((faq, idx) => (
-                <details key={faq.question} className="seg-faq-item" open={idx === 0}>
-                  <summary>
-                    <span>{faq.question}</span>
-                    <span className="seg-faq-item__chev" aria-hidden="true">
-                      <ChevronDown size={16} strokeWidth={2.4} />
-                    </span>
-                  </summary>
-                  <p className="seg-faq-item__ans">{bindViCompounds(faq.answer)}</p>
-                </details>
-              ))}
-            </div>
+          <div className="seg-head">
+            <h2 className="seg-title">Câu hỏi thường gặp</h2>
+          </div>
+          <div className="seg-faq-list" style={{ maxWidth: 920 }}>
+            {config.faqs.map((faq, idx) => (
+              <details key={faq.question} className="seg-faq-item" open={idx === 0}>
+                <summary>
+                  <span>{faq.question}</span>
+                  <span className="seg-faq-item__chev" aria-hidden="true">
+                    <ChevronDown size={16} strokeWidth={2.4} />
+                  </span>
+                </summary>
+                <p className="seg-faq-item__ans">{bindViCompounds(faq.answer)}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -420,7 +376,6 @@ export function SegmentLandingPage({ config }: { config: SegmentLandingConfig })
 
           <div>
             <div className="seg-head" style={{ marginBottom: 18 }}>
-              <div className="seg-eyebrow">Tài liệu &amp; liên kết</div>
               <h2 className="seg-title" style={{ fontSize: "clamp(20px, 2vw, 24px)" }}>
                 Xem thêm
               </h2>
